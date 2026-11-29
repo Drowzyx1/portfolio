@@ -36,12 +36,12 @@ export function SimulationTabs({
   }
 
   return (
-    <div>
+    <div className="corner-ticks border border-ink bg-sheet">
       <div
         role="tablist"
         aria-label="Simulation views"
         onKeyDown={onKeyDown}
-        className="mb-3 flex gap-1 rounded-full border border-zinc-200 p-1 text-xs sm:inline-flex dark:border-zinc-800"
+        className="grid grid-cols-2 border-b border-ink sm:flex"
       >
         {tabs.map((t) => (
           <button
@@ -56,10 +56,10 @@ export function SimulationTabs({
             tabIndex={active === t.id ? 0 : -1}
             type="button"
             onClick={() => setActive(t.id)}
-            className={`flex-1 whitespace-nowrap rounded-full px-3 py-1 font-medium transition-colors ${
+            className={`min-h-12 border-t-[3px] border-r border-r-rule px-4 pb-[3px] text-[0.9375rem] leading-tight font-semibold transition-colors duration-150 max-sm:last:border-r-0 ${
               active === t.id
-                ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
-                : "text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-900"
+                ? "border-t-accent bg-ink text-on-ink"
+                : "border-t-transparent hover:bg-paper"
             }`}
           >
             {t.label}
@@ -72,11 +72,10 @@ export function SimulationTabs({
         id="sim-panel-unity"
         aria-labelledby="sim-tab-unity"
         hidden={active !== "unity"}
+        className="p-3 sm:p-5"
       >
-        <div className="rounded-lg border border-zinc-800 bg-zinc-950 p-3 text-zinc-200">
-          <SceneRecreation {...recreation} />
-        </div>
-        <p className="mt-2 text-xs text-zinc-500">
+        <SceneRecreation {...recreation} />
+        <p className="mt-4 max-w-[80ch] text-[0.9375rem] text-ink-2">
           A web recreation of the Unity scene&apos;s valve, gauge, access panel, filter
           socket, and guided procedure, built from the scripts&apos; real logic and values
           (3,000 PSI max, 800 PSI per second, a panel that swings 100° at 180° per
@@ -95,9 +94,10 @@ export function SimulationTabs({
         id="sim-panel-console"
         aria-labelledby="sim-tab-console"
         hidden={active !== "console"}
+        className="p-3 sm:p-5"
       >
         <ConsolePlayback menu={menu} steps={steps} />
-        <p className="mt-2 text-xs text-zinc-500">
+        <p className="mt-4 max-w-[80ch] text-[0.9375rem] text-ink-2">
           Real output from the Milestone 1 console model, replayed one command at a
           time. Close the valve and both the pressure system and the logger react,
           without the valve knowing about either.

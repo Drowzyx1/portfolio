@@ -9,9 +9,14 @@ export type Message = {
   projectSlugs?: string[];
 };
 
+// Shown under "Ask the guide" in both the home console and the docked panel.
+export const INVITATION =
+  "Tell me about the role you're hiring for and I'll show you where he fits, or ask about his projects.";
+
+// Both guide headers carry the invitation, so the greeting stays short.
 const GREETING: Message = {
   role: "assistant",
-  content: `Hi! I'm here to guide you through ${profile.name}'s work. Tell me about the role you're hiring for and I'll show you where he fits, or ask about any of his projects and experience.`,
+  content: `Hi! I'm here to guide you through ${profile.name}'s work.`,
 };
 
 export function useGuideChat() {
@@ -20,16 +25,12 @@ export function useGuideChat() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const started = messages.length > 1;
-
-  async function sendMessage(e: React.FormEvent) {
-    e.preventDefault();
-    const content = input.trim();
+  async function send(text: string) {
+    const content = text.trim();
     if (!content || loading) return;
 
     const next = [...messages, { role: "user" as const, content }];
     setMessages(next);
-    setInput("");
     setLoading(true);
     setError(null);
 
@@ -61,5 +62,13 @@ export function useGuideChat() {
     }
   }
 
-  return { messages, input, setInput, loading, error, sendMessage, started };
+  // Only a typed message clears the input; a starter question keeps the draft.
+  function sendMessage(e: React.FormEvent) {
+    e.preventDefault();
+    if (!input.trim() || loading) return;
+    setInput("");
+    send(input);
+  }
+
+  return { messages, input, setInput, loading, error, send, sendMessage };
 }

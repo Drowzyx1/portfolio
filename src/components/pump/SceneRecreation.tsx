@@ -127,9 +127,8 @@ function FilterGlyph({ cx, cy, id }: { cx: number; cy: number; id: FilterId }) {
         y={cy - 24}
         width="34"
         height="48"
-        rx="6"
-        fill={clogged ? "#78716c" : "#38bdf8"}
-        stroke={clogged ? "#44403c" : "#0ea5e9"}
+        rx="2"
+        className={clogged ? "fill-ink-2 stroke-ink" : "fill-sheet stroke-ink"}
         strokeWidth="2"
       />
       {[-12, -2, 8].map((dy) => (
@@ -139,7 +138,7 @@ function FilterGlyph({ cx, cy, id }: { cx: number; cy: number; id: FilterId }) {
           x2={cx + 13}
           y1={cy + dy}
           y2={cy + dy}
-          stroke={clogged ? "#44403c" : "#bae6fd"}
+          className={clogged ? "stroke-paper" : "stroke-ink-2"}
           strokeWidth="2"
         />
       ))}
@@ -281,32 +280,33 @@ export function SceneRecreation({
   const inSocket = socketPartId(view) as FilterId | "";
   const onFloor = FILTERS.filter((f) => view.filters[f.id] === "floor");
 
-  const tileCls =
-    "flex flex-col items-center rounded-lg border border-zinc-800 bg-zinc-900/60 p-3";
-  const pillCls =
-    "mt-2 rounded-full bg-zinc-100 px-3 py-1 text-xs font-medium text-zinc-900 transition-colors group-hover:bg-white";
-  const btnCls =
-    "group flex flex-col items-center rounded-md px-2 py-1 outline-offset-4 focus-visible:outline focus-visible:outline-2 focus-visible:outline-amber-400";
+  const tileCls = "flex flex-col items-center border border-rule bg-paper p-3";
+  const actionCls =
+    "mt-2 inline-flex min-h-11 items-center rounded-xs border border-ink px-4 text-[0.9375rem] font-semibold transition-colors duration-150 group-hover:bg-ink group-hover:text-on-ink";
+  const btnCls = "group flex flex-col items-center px-2 py-1";
   const smallBtn =
-    "rounded-full bg-zinc-100 px-2.5 py-1 text-[11px] font-medium text-zinc-900 transition-colors hover:bg-white";
+    "inline-flex min-h-11 items-center rounded-xs border border-ink px-3 text-sm font-semibold transition-colors duration-150 hover:bg-ink hover:text-on-ink";
 
   return (
     <div>
       {/* ProcedureUI: instruction, warning, and when finished the summary */}
-      <div className="rounded-md border border-zinc-800 bg-zinc-900/60 px-3 py-2">
-        <p className="text-[11px] uppercase tracking-wide text-zinc-500">
+      <div className="border border-ink bg-paper px-4 py-3">
+        <p className="font-mono text-[0.8125rem] text-ink-2">
           {done ? "Finished" : `Step ${view.index + 1} of ${steps.length}`}
         </p>
-        <p className="text-sm text-zinc-100" aria-live="polite">
+        <p className="mt-0.5 font-medium" aria-live="polite">
           {done ? "Procedure complete!" : current.instruction}
         </p>
-        {lastMistake && (
-          <p className="mt-1 text-xs font-medium text-amber-400" role="status">
-            WARNING: {lastMistake}
-          </p>
-        )}
+        {/* The live region is always there so a first warning is announced. */}
+        <p className="text-[0.9375rem] font-semibold text-accent-ink" role="status">
+          {lastMistake && (
+            <span className="mt-2 block border-l-2 border-accent pl-2.5">
+              WARNING: {lastMistake}
+            </span>
+          )}
+        </p>
         {done && (
-          <p className="mt-1 font-mono text-xs text-zinc-300">
+          <p className="mt-2 font-mono text-sm">
             Total time: {total.toFixed(1)}s
             <br />
             Mistakes: {view.mistakes.length}
@@ -322,19 +322,27 @@ export function SceneRecreation({
           <button type="button" onClick={toggleDoor} className={btnCls}>
             <svg viewBox="0 0 200 150" className="h-32 w-full max-w-48" aria-hidden>
               {/* wall, seen from above, with a gap for the panel */}
-              <rect x="0" y="44" width="60" height="14" fill="#52525b" />
-              <rect x="140" y="44" width="60" height="14" fill="#52525b" />
-              <rect x="60" y="44" width="80" height="14" fill="#18181b" />
+              <rect x="0" y="44" width="60" height="14" className="fill-ink-2" />
+              <rect x="140" y="44" width="60" height="14" className="fill-ink-2" />
+              <rect x="60" y="44" width="80" height="14" className="fill-rule-soft" />
               {/* the panel swings about its hinge at the edge of the opening */}
               <g transform={`rotate(${view.doorAngle} 60 51)`}>
-                <rect x="60" y="45" width="80" height="12" rx="2" fill="#a1a1aa" />
+                <rect
+                  x="60"
+                  y="45"
+                  width="80"
+                  height="12"
+                  rx="1"
+                  className="fill-sheet stroke-ink"
+                  strokeWidth="1.5"
+                />
               </g>
-              <circle cx="60" cy="51" r="4" fill="#f59e0b" />
+              <circle cx="60" cy="51" r="4" className="fill-accent" />
             </svg>
-            <span className="mt-1 text-xs text-zinc-400">
+            <span className="mt-1 text-sm text-ink-2">
               Access panel · {view.doorOpen ? "open" : "closed"}
             </span>
-            <span className={pillCls}>
+            <span className={actionCls}>
               {view.doorOpen ? "Close Panel" : "Open Panel"}
             </span>
           </button>
@@ -344,24 +352,32 @@ export function SceneRecreation({
         <div className={tileCls}>
           <button type="button" onClick={toggleValve} className={btnCls}>
             <svg viewBox="0 0 200 140" className="h-32 w-full max-w-48" aria-hidden>
-              <rect x="0" y="78" width="200" height="22" fill="#52525b" />
-              <rect x="0" y="78" width="200" height="5" fill="#71717a" />
-              <rect x="82" y="64" width="36" height="50" rx="6" fill="#3f3f46" stroke="#71717a" />
-              <rect x="96" y="40" width="8" height="28" fill="#a1a1aa" />
+              <rect x="0" y="78" width="200" height="22" className="fill-rule-soft stroke-ink" />
+              <rect x="0" y="78" width="200" height="5" className="fill-rule" />
+              <rect
+                x="82"
+                y="64"
+                width="36"
+                height="50"
+                rx="2"
+                className="fill-sheet stroke-ink"
+                strokeWidth="1.5"
+              />
+              <rect x="96" y="40" width="8" height="28" className="fill-ink-2" />
               <g
+                className="transition-transform duration-[120ms] ease-out motion-reduce:transition-none"
                 style={{
                   transform: `rotate(${view.valveOpen ? 0 : closedAngle}deg)`,
                   transformOrigin: "100px 40px",
-                  transition: "transform 120ms ease-out",
                 }}
               >
-                <rect x="62" y="35" width="76" height="10" rx="5" fill="#f59e0b" />
+                <rect x="62" y="35" width="76" height="10" rx="1" className="fill-accent" />
               </g>
             </svg>
-            <span className="mt-1 text-xs text-zinc-400">
+            <span className="mt-1 text-sm text-ink-2">
               Supply valve · {view.valveOpen ? "open" : "closed"}
             </span>
-            <span className={pillCls}>
+            <span className={actionCls}>
               {view.valveOpen ? "Close Valve" : "Open Valve"}
             </span>
           </button>
@@ -375,12 +391,12 @@ export function SceneRecreation({
             role="img"
             aria-label={`Pressure gauge reading ${Math.round(view.psi)} PSI`}
           >
-            <circle cx="100" cy="100" r="88" fill="#3f3f46" />
-            <circle cx="100" cy="100" r="80" fill="#27272a" />
+            <circle cx="100" cy="100" r="88" className="fill-ink" />
+            <circle cx="100" cy="100" r="80" className="fill-sheet" />
             <path
               d={`M ${arcX0} ${arcY0} A 74 74 0 1 1 ${arcX1} ${arcY1}`}
               fill="none"
-              stroke="#52525b"
+              className="stroke-rule"
               strokeWidth="3"
             />
             {ticks.map((f, i) => {
@@ -390,13 +406,13 @@ export function SceneRecreation({
               const [lx, ly] = polar(100, 100, 52, a);
               return (
                 <g key={i}>
-                  <line x1={x1} y1={y1} x2={x2} y2={y2} stroke="#a1a1aa" strokeWidth="2" />
+                  <line x1={x1} y1={y1} x2={x2} y2={y2} className="stroke-ink" strokeWidth="2" />
                   {i % 2 === 0 && (
                     <text
                       x={lx}
                       y={ly}
                       fontSize="9"
-                      fill="#a1a1aa"
+                      className="fill-ink-2"
                       textAnchor="middle"
                       dominantBaseline="middle"
                     >
@@ -406,15 +422,23 @@ export function SceneRecreation({
                 </g>
               );
             })}
-            <text x="100" y="128" fontSize="9" fill="#71717a" textAnchor="middle">
+            <text x="100" y="128" fontSize="9" className="fill-ink-2" textAnchor="middle">
               PSI
             </text>
             <g transform={`rotate(${needleAngle} 100 100)`}>
-              <line x1="100" y1="106" x2="100" y2="36" stroke="#ef4444" strokeWidth="3" strokeLinecap="round" />
+              <line
+                x1="100"
+                y1="106"
+                x2="100"
+                y2="36"
+                className="stroke-accent"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
             </g>
-            <circle cx="100" cy="100" r="6" fill="#ef4444" />
+            <circle cx="100" cy="100" r="6" className="fill-accent" />
           </svg>
-          <span className="font-mono text-sm text-zinc-100">
+          <span className="font-mono text-sm">
             {Math.round(view.psi).toLocaleString()} PSI
           </span>
         </div>
@@ -422,7 +446,7 @@ export function SceneRecreation({
         {/* Filter socket and the two grabbable filters */}
         <div className={tileCls}>
           <svg viewBox="0 0 200 150" className="h-32 w-full max-w-48" aria-hidden>
-            <text x="100" y="12" fontSize="8" fill="#71717a" textAnchor="middle">
+            <text x="100" y="12" fontSize="8" className="fill-ink-2" textAnchor="middle">
               filter socket
             </text>
             <rect
@@ -430,14 +454,13 @@ export function SceneRecreation({
               y="18"
               width="68"
               height="68"
-              rx="8"
-              fill="#27272a"
-              stroke="#71717a"
+              rx="2"
+              className="fill-sheet stroke-ink-2"
               strokeWidth="2"
               strokeDasharray={inSocket ? undefined : "4 3"}
             />
             {inSocket && <FilterGlyph cx={100} cy={52} id={inSocket} />}
-            <line x1="10" y1="134" x2="190" y2="134" stroke="#52525b" strokeWidth="2" />
+            <line x1="10" y1="134" x2="190" y2="134" className="stroke-ink-2" strokeWidth="2" />
             {onFloor.map((f, i) => (
               <FilterGlyph
                 key={f.id}
@@ -458,7 +481,7 @@ export function SceneRecreation({
                       y1="52"
                       x2={100 + Math.cos(a) * 9}
                       y2={52 + Math.sin(a) * 9}
-                      stroke="#fbbf24"
+                      className="stroke-accent"
                       strokeWidth="2"
                       strokeLinecap="round"
                     >
@@ -478,19 +501,19 @@ export function SceneRecreation({
             )}
           </svg>
 
-          <ul className="mt-1 w-full space-y-1.5 text-xs">
+          <ul className="mt-1 w-full space-y-2 text-sm">
             {FILTERS.map((f) => {
               const place = view.filters[f.id];
               return (
-                <li key={f.id} className="flex items-center justify-between gap-2">
-                  <span className="min-w-0 text-zinc-300">
+                <li key={f.id} className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="min-w-0">
                     {f.label}
-                    <span className="text-zinc-500">
+                    <span className="text-ink-2">
                       {" "}
                       · {place === "socket" ? "in socket" : place === "held" ? "in hand" : "on floor"}
                     </span>
                   </span>
-                  <span className="flex shrink-0 gap-1">
+                  <span className="flex shrink-0 gap-1.5">
                     {place !== "held" ? (
                       <button type="button" className={smallBtn} onClick={() => pickUp(f.id)}>
                         Pick Up
@@ -510,44 +533,44 @@ export function SceneRecreation({
               );
             })}
           </ul>
-          <p className="mt-2 w-full text-[11px] text-zinc-500">
+          <p className="mt-2 w-full text-[0.8125rem] text-ink-2">
             The socket only accepts the {acceptsPartId}, and only when it&apos;s empty.
           </p>
         </div>
       </div>
 
       {/* ProcedureUI checklist */}
-      <pre className="mt-3 whitespace-pre-wrap break-words rounded-md border border-zinc-800 bg-zinc-900/60 px-3 py-2 font-mono text-xs leading-relaxed text-zinc-300">
+      <pre className="mt-3 border border-rule bg-paper px-4 py-3 font-mono text-[0.8125rem] leading-relaxed break-words whitespace-pre-wrap">
         {steps
           .map((s, i) => `${i < view.index ? "[x]" : "[ ]"} ${s.instruction}`)
           .join("\n")}
       </pre>
 
       <div className="mt-3 flex flex-wrap items-start gap-x-4 gap-y-2">
-        <dl className="min-w-0 flex-1 space-y-1 font-mono text-xs text-zinc-400">
+        <dl className="min-w-0 flex-1 space-y-1 font-mono text-[0.8125rem] [overflow-wrap:anywhere]">
           <div className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-zinc-500">Valve.OnToggled</dt>
-            <dd className="text-zinc-200">{toggles}× fired</dd>
+            <dt className="text-ink-2">Valve.OnToggled</dt>
+            <dd>{toggles}× fired</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-zinc-500">PressureSystem.OnPressureChanged</dt>
-            <dd className="text-zinc-200">{pressureEvents}× fired</dd>
+            <dt className="text-ink-2">PressureSystem.OnPressureChanged</dt>
+            <dd>{pressureEvents}× fired</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-zinc-500">ProcedureManager.OnStepStarted</dt>
-            <dd className="text-zinc-200">{view.stepsStarted}× fired</dd>
+            <dt className="text-ink-2">ProcedureManager.OnStepStarted</dt>
+            <dd>{view.stepsStarted}× fired</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-zinc-500">ProcedureManager.CheckCurrentStep</dt>
-            <dd className="text-zinc-200">{view.checks}× run</dd>
+            <dt className="text-ink-2">ProcedureManager.CheckCurrentStep</dt>
+            <dd>{view.checks}× run</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-zinc-500">MistakeTracker.OnMistake</dt>
-            <dd className="text-zinc-200">{view.mistakes.length}× fired</dd>
+            <dt className="text-ink-2">MistakeTracker.OnMistake</dt>
+            <dd>{view.mistakes.length}× fired</dd>
           </div>
           <div className="flex flex-wrap justify-between gap-x-4">
-            <dt className="text-zinc-500">SparkEffects pool</dt>
-            <dd className="text-zinc-200">
+            <dt className="text-ink-2">SparkEffects pool</dt>
+            <dd>
               {view.poolCreated} created · {view.sparkRelease.length} playing
             </dd>
           </div>
@@ -555,7 +578,7 @@ export function SceneRecreation({
         <button
           type="button"
           onClick={restart}
-          className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-300 transition-colors hover:bg-zinc-900"
+          className="inline-flex min-h-11 items-center rounded-xs border border-ink px-4 text-[0.9375rem] font-semibold transition-colors duration-150 hover:bg-ink hover:text-on-ink"
         >
           Restart procedure
         </button>

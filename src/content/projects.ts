@@ -39,7 +39,10 @@ export type Project = {
   showcases?: string[];
   highlights: string[];
   images?: ProjectImage[];
-  featured?: boolean;
+  // Position in the home page's Featured list (1 = first); leave unset to keep it off.
+  featured?: number;
+  // Replaces the status line projectStatus() derives from the links.
+  status?: string;
 };
 
 export const projects: Project[] = [
@@ -65,7 +68,7 @@ export const projects: Project[] = [
       "Solved inconsistent third-party flight data by iterating on API integration until payload parsing and display were reliable.",
       "Doubled data retrieval speed by tightening the integration between front-end and back-end systems.",
     ],
-    featured: true,
+    featured: 2,
   },
   {
     slug: "learn-the-markets",
@@ -87,7 +90,6 @@ export const projects: Project[] = [
       "Owned the site for a year post-launch, handling everything from requirement gathering to deployment and maintenance.",
       "Improved functionality and user experience by 15% through feature updates, redesigns, and new animations driven by user feedback.",
     ],
-    featured: false,
   },
   {
     slug: "tournament-tracker",
@@ -111,7 +113,7 @@ export const projects: Project[] = [
       "Debugged and fixed a production-only redirect loop caused by a cookie/secure-flag mismatch between local and Vercel environments.",
       "Deployed on Vercel with a hosted Neon Postgres database, and made the UI responsive across mobile viewports.",
     ],
-    featured: true,
+    featured: 3,
   },
   {
     slug: "poker-session-tracker",
@@ -181,7 +183,6 @@ export const projects: Project[] = [
       "Added a money-in vs. money-out check to the session form so mismatched cash counts get flagged before a night is saved.",
       "Designed for phones at the table: responsive layout and automatic light/dark theming.",
     ],
-    featured: false,
   },
   {
     slug: "ai-video-maker",
@@ -228,7 +229,6 @@ export const projects: Project[] = [
         wide: true,
       },
     ],
-    featured: false,
   },
   {
     slug: "pump-station-trainer",
@@ -246,6 +246,7 @@ export const projects: Project[] = [
       demo: "",
       repo: "https://github.com/Drowzyx1/PumpStationTrainer",
     },
+    status: "Playable browser simulation · source on GitHub",
     highlights: [
       "Built a guided six-step training procedure in Unity and C# end to end: interaction, a pressure simulation, a live checklist, mistake detection with a spark effect, and an end-of-run summary with total time, mistakes, and the slowest step.",
       "Modeled the logic first as a plain C# console app (abstract classes, interfaces, events, LINQ, reflection), then designed the Unity architecture around an IInteractable interface and procedure steps stored as ScriptableObject data, so a new procedure needs no code.",
@@ -282,7 +283,7 @@ export const projects: Project[] = [
         wide: true,
       },
     ],
-    featured: true,
+    featured: 1,
   },
   {
     slug: "ai-guided-portfolio",
@@ -300,12 +301,13 @@ export const projects: Project[] = [
       demo: "",
       repo: "https://github.com/Drowzyx1/portfolio",
     },
+    // This site is the project, so the live product is the page itself.
+    status: "Live on this site · source on GitHub",
     highlights: [
       "Built an AI guide chatbot with tool-calling access to navigate_to_project, letting it route visitors to project pages directly instead of just describing them.",
       "Designed the content model so one set of files (profile.ts, projects.ts) drives the human-facing pages and the chatbot's knowledge — no duplicate content to maintain.",
       "Kept the API key server-side only, via a dedicated /api/chat route, so credentials never reach the client.",
     ],
-    featured: false,
   },
 ];
 
@@ -314,5 +316,27 @@ export function getProjectBySlug(slug: string): Project | undefined {
 }
 
 export function getFeaturedProjects(): Project[] {
-  return projects.filter((p) => p.featured);
+  return projects
+    .filter((p) => p.featured)
+    .sort((a, b) => (a.featured ?? 0) - (b.featured ?? 0));
+}
+
+// Register number from the project's position in the list, e.g. "03".
+export function projectNumber(slug: string): string {
+  const index = projects.findIndex((p) => p.slug === slug);
+  return String(index + 1).padStart(2, "0");
+}
+
+// Empty when nothing applies; callers then leave the Status row out.
+export function projectStatus(project: Project): string {
+  if (project.status) return project.status;
+  const { demo, repo } = project.links;
+  const parts: string[] = [];
+  if (demo) {
+    if (demo.startsWith("/")) parts.push("Interactive demo on this site");
+    else if (demo.includes(".vercel.app")) parts.push("Live on Vercel");
+    else parts.push("Live demo");
+  }
+  if (repo) parts.push(parts.length ? "source on GitHub" : "Source on GitHub");
+  return parts.join(" · ");
 }
