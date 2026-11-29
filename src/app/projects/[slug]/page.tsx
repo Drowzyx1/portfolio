@@ -1,11 +1,32 @@
 import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProjectBySlug, projects } from "@/content/projects";
+import {
+  getProjectBySlug,
+  projectNumber,
+  projectStatus,
+  projects,
+} from "@/content/projects";
+import { OutLink, Showcases } from "@/components/ProjectCard";
+import { ProjectDrawing, hasDrawing } from "@/components/ProjectDrawing";
+import { SectionHeading } from "@/components/SectionHeading";
 import { PumpTrainerDetails } from "@/components/pump/PumpTrainerDetails";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
 }
+
+const field =
+  "grid grid-cols-[5.25rem_minmax(0,1fr)] items-baseline gap-3 border-t border-rule-soft px-4 first:border-t-0";
+const actionLink =
+  "inline-flex min-h-11 items-center gap-2 font-semibold decoration-accent decoration-2 underline-offset-[6px] hover:underline";
+
+const arrow = (
+  <svg viewBox="0 0 16 10" className="h-2.5 w-4 shrink-0" aria-hidden="true">
+    <path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+  </svg>
+);
+const newTab = <span className="sr-only"> (opens in a new tab)</span>;
 
 export default async function ProjectPage({
   params,
@@ -17,100 +38,116 @@ export default async function ProjectPage({
 
   if (!project) notFound();
 
+  const { demo, repo } = project.links;
+  const isPump = project.slug === "pump-station-trainer";
+  const status = projectStatus(project);
+  const drawing = hasDrawing(project.slug);
+
   return (
-    <div className="site-container py-16 lg:py-20">
-      <div className="grid gap-x-14 gap-y-8 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-      <div>
-      <div className="animate-fade-in-up opacity-0">
-        <h1 className="text-2xl font-semibold tracking-tight text-zinc-950 lg:text-3xl dark:text-zinc-50">
-          {project.title}
-        </h1>
-        <p className="mt-1 text-zinc-600 dark:text-zinc-400">
-          {project.tagline}
-        </p>
-      </div>
+    <article className="site-container pt-[clamp(1rem,3vw,2rem)]">
+      <Link href="/projects" className={actionLink}>
+        <svg viewBox="0 0 16 10" className="h-2.5 w-4 shrink-0 rotate-180" aria-hidden="true">
+          <path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+        </svg>
+        All projects
+      </Link>
 
-      <div
-        className="animate-fade-in-up mt-4 flex flex-wrap gap-2 opacity-0"
-        style={{ animationDelay: "80ms" }}
-      >
-        {project.tech.map((t) => (
-          <span
-            key={t}
-            className="rounded-full bg-zinc-100 px-2 py-0.5 text-xs text-zinc-600 dark:bg-zinc-900 dark:text-zinc-400"
-          >
-            {t}
-          </span>
-        ))}
-      </div>
+      <header className="mt-4 grid gap-x-14 gap-y-8 border-b border-ink pb-[clamp(2rem,4vw,3.5rem)] lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div>
+          <p className="font-display text-2xl leading-none font-semibold text-ink-2">
+            No. {projectNumber(project.slug)}
+          </p>
+          <h1 className="mt-3 font-display text-[clamp(2.5rem,1.5rem+3.2vw,4.5rem)] leading-[0.95] font-semibold text-balance">
+            {project.title}
+          </h1>
+          <p className="mt-5 max-w-[40rem] text-[clamp(1.0625rem,1rem+0.3vw,1.25rem)] leading-[1.55]">
+            {project.tagline}
+          </p>
+        </div>
 
-      <p
-        className="animate-fade-in-up mt-6 text-zinc-700 opacity-0 lg:text-lg lg:leading-relaxed dark:text-zinc-300"
-        style={{ animationDelay: "140ms" }}
-      >
-        {project.description}
-      </p>
-      </div>
+        <dl className="self-start border border-ink bg-sheet text-base leading-[1.45]">
+          <div className={`${field} py-3`}>
+            <dt className="label-caps">Role</dt>
+            <dd>{project.role}</dd>
+          </div>
+          <div className={`${field} py-3`}>
+            <dt className="label-caps">Built</dt>
+            <dd>{project.year}</dd>
+          </div>
+          <div className={`${field} py-3`}>
+            <dt className="label-caps">Stack</dt>
+            <dd className="tech-line text-sm leading-relaxed">
+              {project.tech.join(" / ")}
+            </dd>
+          </div>
+          {status && (
+            <div className={`${field} py-3`}>
+              <dt className="label-caps">Status</dt>
+              <dd>{status}</dd>
+            </div>
+          )}
+          {(demo || repo || isPump) && (
+            <div className={`${field} py-1`}>
+              <dt className="label-caps">Links</dt>
+              <dd className="flex flex-wrap gap-x-6">
+                {isPump && (
+                  <a href="#pt-sim" className={actionLink}>
+                    Try the simulation {arrow}
+                  </a>
+                )}
+                {demo && <OutLink href={demo}>Live demo</OutLink>}
+                {repo && <OutLink href={repo}>Source code</OutLink>}
+              </dd>
+            </div>
+          )}
+        </dl>
+      </header>
 
-      <aside>
-      <div className="animate-fade-in-up opacity-0" style={{ animationDelay: "200ms" }}>
-        <p className="text-sm font-medium text-zinc-500">
-          Role: <span className="text-zinc-800 dark:text-zinc-200">{project.role}</span>
-        </p>
+      <div className="mt-[clamp(2rem,4vw,3.5rem)] grid gap-x-14 gap-y-12 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
+        <div>
+          <p className="max-w-[65ch]">{project.description}</p>
+          {drawing && (
+            <div className="mt-10 max-w-[28rem] border border-rule bg-sheet p-5">
+              <ProjectDrawing slug={project.slug} caption figure={1} />
+              {/* The legend for the drawing's numbered callouts. */}
+              <Showcases
+                project={project}
+                className="mt-4 border-t border-rule-soft pt-4"
+              />
+            </div>
+          )}
+        </div>
 
         {project.highlights.length > 0 && (
-          <ul className="mt-4 list-disc space-y-1 pl-5 text-zinc-700 dark:text-zinc-300">
-            {project.highlights.map((h, i) => (
-              <li key={i}>{h}</li>
-            ))}
-          </ul>
+          <section aria-labelledby="highlights-title">
+            <h2
+              id="highlights-title"
+              className="font-display text-[1.75rem] leading-none font-semibold"
+            >
+              Highlights
+            </h2>
+            <ul className="mt-4 border-t border-ink">
+              {project.highlights.map((h, i) => (
+                <li key={i} className="border-b border-rule-soft py-3.5 text-base">
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </section>
         )}
       </div>
 
-      <div
-        className="animate-fade-in-up mt-8 flex gap-4 text-sm font-medium opacity-0"
-        style={{ animationDelay: "260ms" }}
-      >
-        {project.links.demo && (
-          <a
-            href={project.links.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full bg-zinc-950 px-4 py-2 text-white dark:bg-white dark:text-black"
-          >
-            Live demo
-          </a>
-        )}
-        {project.links.repo && (
-          <a
-            href={project.links.repo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-full border border-zinc-300 px-4 py-2 text-zinc-800 dark:border-zinc-700 dark:text-zinc-200"
-          >
-            Source code
-          </a>
-        )}
-      </div>
-
-      </aside>
-      </div>
-
-      {project.slug === "pump-station-trainer" && <PumpTrainerDetails />}
+      {isPump && <PumpTrainerDetails />}
 
       {project.images && project.images.length > 0 && (
-        <div
-          className="animate-fade-in-up mt-12 opacity-0"
-          style={{ animationDelay: "320ms" }}
-        >
-          <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500">
-            Screenshots
-          </h2>
-          <div className="mt-4 gap-4 sm:columns-2 xl:columns-3">
-            {project.images.map((img) => (
+        <section aria-labelledby="screenshots-title" className="mt-[clamp(3rem,6vw,6rem)]">
+          {/* The pump page's own sections take markers 1 to 4. */}
+          <SectionHeading marker={isPump ? "5" : "1"} id="screenshots-title" title="Screenshots" />
+          <div className="gap-6 sm:columns-2 xl:columns-3">
+            {project.images.map((img, i) => (
               <figure
                 key={img.src}
-                className={`mb-4 break-inside-avoid ${
+                className={`mb-6 break-inside-avoid ${
                   img.wide
                     ? "[column-span:all]"
                     : img.height > img.width * 1.5
@@ -121,8 +158,8 @@ export default async function ProjectPage({
                 <a
                   href={img.src}
                   target="_blank"
-                  rel="noopener noreferrer"
-                  className={`block rounded-lg border border-zinc-200 transition-colors hover:border-zinc-400 dark:border-zinc-800 dark:hover:border-zinc-600 ${
+                  rel="noreferrer"
+                  className={`block border border-rule bg-sheet transition-colors duration-150 hover:border-ink ${
                     img.wide ? "overflow-x-auto sm:overflow-hidden" : "overflow-hidden"
                   }`}
                 >
@@ -134,17 +171,18 @@ export default async function ProjectPage({
                     sizes={img.wide ? "(min-width: 1280px) 1200px, 100vw" : "(min-width: 1280px) 400px, (min-width: 768px) 50vw, 100vw"}
                     className={`h-auto w-full ${img.wide ? "min-w-[640px] sm:min-w-0" : ""}`}
                   />
+                  {newTab}
                 </a>
-                {img.caption && (
-                  <figcaption className="mt-2 text-xs text-zinc-500">
-                    {img.caption}
-                  </figcaption>
-                )}
+                <figcaption className="mt-2.5 text-[0.9375rem] leading-snug text-ink-2">
+                  {/* The drawing above is Fig. 1 when there is one. */}
+                  <span className="label-caps">Fig. {i + (drawing ? 2 : 1)}</span>
+                  {img.caption && ` — ${img.caption}`}
+                </figcaption>
               </figure>
             ))}
           </div>
-        </div>
+        </section>
       )}
-    </div>
+    </article>
   );
 }

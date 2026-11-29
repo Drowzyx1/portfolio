@@ -62,6 +62,7 @@ export const profile = {
     end: "Aug 2025",
   },
   workAuthorization: "U.S. citizen — no visa sponsorship required.",
+  languages: "English / Spanish",
   availability:
     "Available immediately, pending two weeks' notice to his current employer.",
   jobSearchNote:

@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
-import { ProjectCard } from "@/components/ProjectCard";
+import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import {
   projectCategories,
+  projectNumber,
   type Project,
   type ProjectCategory,
 } from "@/content/projects";
+
+// Shared by the header row and every register row from 960px up.
+const columns =
+  "min-[960px]:grid-cols-[56px_minmax(0,2.3fr)_104px_minmax(0,1.3fr)_minmax(0,1.4fr)_28px] min-[960px]:gap-5";
 
 export function ProjectsExplorer({ projects }: { projects: Project[] }) {
   const [active, setActive] = useState<ProjectCategory | null>(null);
@@ -19,70 +24,119 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
 
   return (
     <>
+      <p className="font-semibold">Highlight by experience</p>
       <div
-        className="animate-fade-in-up mt-6 opacity-0"
-        style={{ animationDelay: "40ms" }}
+        role="group"
+        aria-label="Highlight projects by experience"
+        className="mt-3 flex flex-wrap gap-2"
       >
-        <p className="text-xs font-medium uppercase tracking-wide text-zinc-500">
-          Highlight by experience
-        </p>
-        <div
-          role="group"
-          aria-label="Highlight projects by experience"
-          className="mt-2 flex flex-wrap gap-2"
+        <FilterKey
+          selected={active === null}
+          onClick={() => setActive(null)}
+          count={projects.length}
         >
-          <FilterChip selected={active === null} onClick={() => setActive(null)}>
-            All
-          </FilterChip>
-          {projectCategories.map((c) => (
-            <FilterChip
-              key={c}
-              selected={active === c}
-              onClick={() => setActive(active === c ? null : c)}
-              count={countFor(c)}
-            >
-              {c}
-            </FilterChip>
-          ))}
-        </div>
-        <p
-          aria-live="polite"
-          className="mt-3 min-h-5 text-sm text-zinc-500"
-        >
-          {active
-            ? `${matches} ${matches === 1 ? "project highlights" : "projects highlight"} ${active} experience.`
-            : "Pick an area to see which projects show it."}
-        </p>
+          All
+        </FilterKey>
+        {projectCategories.map((c) => (
+          <FilterKey
+            key={c}
+            selected={active === c}
+            onClick={() => setActive(active === c ? null : c)}
+            count={countFor(c)}
+          >
+            {c}
+          </FilterKey>
+        ))}
       </div>
+      <p aria-live="polite" className="mt-3 min-h-[1.6em] text-base text-ink-2">
+        {active
+          ? `${matches} ${matches === 1 ? "project highlights" : "projects highlight"} ${active} experience.`
+          : "Pick an area to see which projects show it."}
+      </p>
 
-      <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5 2xl:grid-cols-4">
-        {projects.map((project, i) => {
+      <div
+        aria-hidden="true"
+        className={`mt-5 hidden pt-2.5 pb-2 font-mono text-[0.8125rem] text-ink-2 min-[960px]:grid ${columns}`}
+      >
+        <span className="pl-2.5">No.</span>
+        <span>Project</span>
+        <span>Built</span>
+        <span>Shows</span>
+        <span>Stack</span>
+      </div>
+      <ol className="mt-5 border-t border-ink min-[960px]:mt-0">
+        {projects.map((project) => {
+          const number = projectNumber(project.slug);
           const isMatch = !!active && project.categories.includes(active);
-          const isDimmed = !!active && !isMatch;
+          // The title link stretches over the whole row (its ::after), and
+          // the row takes over the link's focus ring. Hiding the link's own
+          // ring needs :has too, so old browsers keep it.
           return (
-            <div
+            <li
               key={project.slug}
-              className={`relative rounded-lg transition-all duration-300 [&>a]:h-full ${
-                isMatch
-                  ? "ring-2 ring-indigo-500/70 dark:ring-indigo-400/60"
-                  : ""
-              } ${isDimmed ? "opacity-40 saturate-50 hover:opacity-100 hover:saturate-100" : ""}`}
+              className={`relative grid grid-cols-[44px_minmax(0,1fr)_20px] items-start gap-x-3 gap-y-1 border-b border-rule py-3.5 pr-1 transition-colors duration-150 hover:bg-sheet has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-3 has-[a:focus-visible]:outline-focus [&:has(a:focus-visible)_a]:outline-none min-[960px]:py-4 min-[960px]:pr-0 ${columns} ${
+                active && !isMatch ? "text-ink-2" : ""
+              }`}
             >
               {isMatch && (
-                <span className="absolute -top-2.5 right-3 z-10 rounded-full bg-indigo-600 px-2 py-0.5 text-[10px] font-medium text-white shadow dark:bg-indigo-500">
-                  ✓ {active}
-                </span>
+                <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1 bg-accent" />
               )}
-              <ProjectCard project={project} delay={80 + i * 60} />
-            </div>
+              <p aria-hidden="true" className="pt-1 pl-2.5 font-mono text-sm leading-tight text-ink-2">
+                <span className="block min-[960px]:hidden">No.</span>
+                {number}
+              </p>
+              <div className="min-w-0">
+                <h2 className="font-display text-[1.45rem] leading-[1.1] font-semibold">
+                  <span className="sr-only">Number {number}: </span>
+                  <Link
+                    href={`/projects/${project.slug}`}
+                    className="decoration-accent decoration-2 underline-offset-[5px] after:absolute after:inset-0 hover:underline"
+                  >
+                    {project.title}
+                  </Link>
+                  {isMatch && <span className="sr-only">, matches {active}</span>}
+                </h2>
+                <p className="mt-1 text-[0.9375rem] leading-[1.45] text-ink-2">
+                  {project.tagline}
+                </p>
+                {isMatch && (
+                  <p
+                    aria-hidden="true"
+                    className="mt-1.5 flex items-center gap-1.5 font-mono text-[0.8125rem] text-accent-ink min-[960px]:mt-2"
+                  >
+                    <span className="size-2 shrink-0 bg-accent" />
+                    Match
+                  </p>
+                )}
+              </div>
+              <p className="col-start-2 mt-1.5 font-mono text-[0.8125rem] leading-[1.45] min-[960px]:col-auto min-[960px]:mt-0 min-[960px]:pt-1">
+                <span className="text-ink-2 min-[960px]:sr-only">Built </span>
+                {project.year}
+              </p>
+              <p className="col-start-2 text-[0.9375rem] leading-[1.45] min-[960px]:col-auto min-[960px]:pt-1">
+                <span className="sr-only">Shows: </span>
+                {project.showcases?.join(" · ")}
+              </p>
+              <p className="tech-line col-start-2 text-[0.8125rem] leading-[1.45] text-ink-2 min-[960px]:col-auto min-[960px]:pt-1">
+                <span className="sr-only">Stack: </span>
+                {project.tech.join(" / ")}
+              </p>
+              <svg
+                viewBox="0 0 16 10"
+                aria-hidden="true"
+                className="col-start-3 row-start-1 mt-2 h-2.5 w-4 text-ink-2 min-[960px]:col-auto min-[960px]:row-auto"
+              >
+                <path d="M0 5h14M10 1l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.5" />
+              </svg>
+            </li>
           );
         })}
-      </div>
+      </ol>
     </>
   );
 }
 
-function FilterChip({
+function FilterKey({
   selected,
   onClick,
   count,
@@ -90,28 +144,29 @@ function FilterChip({
 }: {
   selected: boolean;
   onClick: () => void;
-  count?: number;
-  children: React.ReactNode;
+  count: number;
+  children: ReactNode;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={selected}
-      className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-sm transition-colors ${
+      className={`inline-flex min-h-11 items-center gap-2.5 rounded-xs border px-3.5 text-[0.9375rem] leading-tight font-medium transition-colors duration-150 ${
         selected
-          ? "border-indigo-600 bg-indigo-600 text-white dark:border-indigo-500 dark:bg-indigo-500"
-          : "border-zinc-300 text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-900"
+          ? "border-ink bg-ink text-on-ink"
+          : "border-ink-2 bg-sheet hover:border-ink"
       }`}
     >
+      {selected && <span aria-hidden="true" className="size-2 shrink-0 bg-accent" />}
       {children}
-      {count !== undefined && (
-        <span
-          className={`text-xs ${selected ? "text-indigo-100" : "text-zinc-400"}`}
-        >
-          {count}
-        </span>
-      )}
+      <span
+        className={`border-l pl-2.5 font-mono text-[0.8125rem] ${
+          selected ? "border-on-ink/40 text-on-ink" : "border-rule text-ink-2"
+        }`}
+      >
+        {count}
+      </span>
     </button>
   );
 }
