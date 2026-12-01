@@ -9,6 +9,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       "JavaScript",
       "TypeScript",
+      "C#",
       "Java",
       "Python",
       "C",
@@ -22,6 +23,7 @@ export const skillGroups: SkillGroup[] = [
     items: [
       "React",
       "React Native",
+      "Expo",
       "Next.js",
       "Node.js",
       "Tailwind CSS",
@@ -31,8 +33,24 @@ export const skillGroups: SkillGroup[] = [
       "Firebase",
       "Vercel",
       "Claude API (tool use)",
+      "Streamlit",
+      "Pillow",
+      "FFmpeg",
       "Git",
       "Playwright",
+    ],
+  },
+  {
+    label: "Games & simulation",
+    items: [
+      "Unity 6",
+      ".NET",
+      "ScriptableObjects",
+      "Input System",
+      "TextMesh Pro",
+      "Unity Physics",
+      "Unity Profiler",
+      "Memory Profiler",
     ],
   },
   {
