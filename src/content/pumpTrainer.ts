@@ -130,7 +130,7 @@ export const pumpTrainer: PumpTrainer = {
       milestone: 4,
       concept: "Filter socket",
       detail:
-        "A trigger collider installs a dropped part through guard clauses: the socket is empty, the object is a Grabbable, it isn't held, and it's the right part id. The socket holds the part by reference (composition, not inheritance), subscribes to its OnPickedUp on insert and unsubscribes on removal, and exposes a computed CurrentPartId.",
+        "A trigger collider installs a dropped part through guard clauses: the socket is empty, the object is a Grabbable, it isn't held, and it's the part the socket accepts. Parts are PartDefinition ScriptableObject assets compared by reference; a later refactor replaced the original string part ids with them, so parts are picked in the editor instead of typed as strings. The socket holds the part by reference (composition, not inheritance), subscribes to its OnPickedUp on insert and unsubscribes on removal, and exposes a computed CurrentPart.",
     },
     {
       milestone: 4,
@@ -148,7 +148,7 @@ export const pumpTrainer: PumpTrainer = {
       milestone: 3,
       concept: "Steps as data",
       detail:
-        "TrainingStep is an abstract ScriptableObject with an instruction and an abstract IsComplete(ProcedureContext). DoorOpenStep, ValveStateStep, PressureBelowStep, and PartInSocketStep each override it with their own rule, and each step is an asset made from the editor menu, so a new procedure needs no code. One class can serve several steps with different data: PartInSocketStep with an empty id means \"socket must be empty\" (remove the filter), and with new-filter means \"new filter installed.\"",
+        "TrainingStep is an abstract ScriptableObject with an instruction and an abstract IsComplete(ProcedureContext). DoorOpenStep, ValveStateStep, PressureBelowStep, and PartInSocketStep each override it with their own rule, and each step is an asset made from the editor menu, so a new procedure needs no code. One class can serve several steps with different data: PartInSocketStep with no required part means \"socket must be empty\" (remove the filter), and with the New Filter part asset means \"new filter installed.\"",
     },
     {
       milestone: 3,
