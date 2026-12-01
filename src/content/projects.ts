@@ -120,9 +120,9 @@ export const projects: Project[] = [
     title: "Poker Session Tracker",
     year: "2026",
     tagline:
-      "Log buy-ins, rebuys, and cash-outs for a home poker game, with leaderboards and bankroll charts that sync live across the table.",
+      "Log buy-ins, rebuys, and cash-outs for a home poker game, with two-month seasons, leaderboards, and charts that sync live across the table.",
     description:
-      "A poker session tracker built in 2026 for a home game group, where every buy-in and cash-out gets logged and the whole table sees the same numbers. It has four views: Standings (leaderboard, running-profit chart, and playful superlatives like Chip Leader and Ice Cold), a Live game mode for tracking rebuys and cashing players out as they leave, Sessions for logging and editing past nights, and Players for individual profiles with bankroll charts and game logs. It's a single HTML file of vanilla JavaScript — no framework, no build step, and no chart library; the charts are hand-built SVG. Data syncs live across devices, so a rebuy logged on one phone shows up on everyone else's. The live demo runs on made-up players and games, so you can try everything without touching a real group's numbers.",
+      "A poker session tracker built in 2026 for a home game group, where every buy-in and cash-out gets logged and the whole table sees the same numbers. It has four views: Standings (a two-month season race with stakes for the winner and last place, a leaderboard, a running-profit chart, a pie chart of who put money in the pot, and playful superlatives like Chip Leader and Ice Cold), a Live game mode for tracking rebuys, partial cash-outs, and top-offs, cashing players out as they leave, and settling up by chip count to restart for another game, Sessions for logging and editing past nights, and Players for individual profiles with bankroll charts and game logs. It's a single HTML file of vanilla JavaScript — no framework, no build step, and no chart library; the charts are hand-built SVG. Data syncs live across devices, so a rebuy logged on one phone shows up on everyone else's. The live demo runs on made-up players and games, so you can try everything without touching a real group's numbers.",
     tech: ["JavaScript", "HTML/CSS", "SVG", "Real-time sync"],
     categories: ["Front-end", "Data & APIs"],
     showcases: ["Live multi-device sync", "Custom SVG charts", "No framework"],
@@ -177,10 +177,12 @@ export const projects: Project[] = [
     ],
     highlights: [
       "Built a four-view app (Standings, Live game, Sessions, Players) in a single vanilla JavaScript file with no framework or build step.",
-      "Wrote the stats engine behind the leaderboard and awards: profit totals, win rate, winning/losing streaks, best and worst nights, and night-to-night consistency, filterable by week, month, year, or all time.",
-      "Hand-built the interactive SVG charts (combined and split running-profit views, plus per-player bankroll charts) instead of pulling in a charting library.",
+      "Wrote the stats engine behind the leaderboard and awards: profit totals, win rate, winning/losing streaks, best and worst nights, and night-to-night consistency, filterable by week, month, season, year, or all time.",
+      "Hand-built the interactive SVG charts (combined and split running-profit views, per-player bankroll charts, and a pie chart of who put money in the pot) instead of pulling in a charting library.",
+      "Added two-month seasons: a season card with the current leader, last place, and days left, stakes the group sets for the winner and the last-place finisher, and a season history of champions and last places.",
       "Subscribed to shared data collections for real-time sync across devices, with view-only vs. editor access respected.",
       "Added a money-in vs. money-out check to the session form so mismatched cash counts get flagged before a night is saved.",
+      "Built a restart flow for long nights: enter each player's chip count and the app works out what the bank pays out or collects, so each game is settled and checked against the bank on its own, then saves the night with a game-by-game breakdown.",
       "Designed for phones at the table: responsive layout and automatic light/dark theming.",
     ],
   },
@@ -249,7 +251,7 @@ export const projects: Project[] = [
     status: "Playable browser simulation · source on GitHub",
     highlights: [
       "Built a guided six-step training procedure in Unity and C# end to end: interaction, a pressure simulation, a live checklist, mistake detection with a spark effect, and an end-of-run summary with total time, mistakes, and the slowest step.",
-      "Modeled the logic first as a plain C# console app (abstract classes, interfaces, events, LINQ, reflection), then designed the Unity architecture around an IInteractable interface and procedure steps stored as ScriptableObject data, so a new procedure needs no code.",
+      "Modeled the logic first as a plain C# console app (abstract classes, interfaces, events, LINQ, reflection), then designed the Unity architecture around an IInteractable interface, with procedure steps and parts stored as ScriptableObject assets, so a new procedure needs no code.",
       "Mixed kinematic and non-kinematic physics: a code-driven kinematic access panel, and grabbable filters that fall when loose and turn kinematic when held or installed, with a trigger-collider socket that validates what it accepts.",
       "Used the Unity Profiler to confirm zero per-frame allocations, then planted a 58 B-per-frame garbage allocation and traced it down the Hierarchy to a single method.",
       "Reproduced and fixed a memory leak with Memory Profiler snapshots: a listener on a static event that never unsubscribed survived scene reloads and threw errors at destroyed objects.",

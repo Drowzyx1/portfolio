@@ -69,7 +69,7 @@ const snapshot = (s: Sim): Sim => ({
   sparkRelease: [...s.sparkRelease],
 });
 
-// FilterSocket.CurrentPartId
+// FilterSocket.CurrentPart
 const socketPartId = (s: Sim): string =>
   (Object.keys(s.filters) as FilterId[]).find((id) => s.filters[id] === "socket") ?? "";
 

@@ -87,6 +87,26 @@ h3 { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: v
 .btn:disabled { opacity: .5; cursor: default; }
 body.readonly .w { display: none !important; }
 
+.season-card { display: grid; gap: 14px; border-color: var(--brass); }
+.season-top { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; justify-content: space-between; }
+.season-top h2 { margin: 0; }
+.season-top .left { font-family: var(--mono); font-size: 13px; color: var(--brass); font-weight: 600; }
+.season-prog { height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.season-prog i { display: block; height: 100%; background: var(--brass); }
+.season-ends { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.season-end { background: var(--surface-2); border-radius: 8px; padding: 10px 12px; display: grid; gap: 4px; min-width: 0; }
+.season-end > span { display: flex; gap: 6px; align-items: center; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.season-end .who-line { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; min-width: 0; font-weight: 600; }
+.season-end .who-line a { overflow-wrap: anywhere; }
+.season-end .stake { font-size: 13px; color: var(--ink-2); }
+.season-end.first { box-shadow: inset 3px 0 0 var(--win); }
+.season-end.last { box-shadow: inset 3px 0 0 var(--loss); }
+.stakes-edit { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; align-items: end; }
+.season-hist td { white-space: normal; vertical-align: top; }
+.season-hist .player-cell { flex-wrap: wrap; }
+.filter-bar .season-pick { width: auto; max-width: 100%; }
+.season-foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.spoon { font-size: 16px; line-height: 1; }
 .filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
 .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; gap: 2px; flex-wrap: wrap; }
 .seg button { border: 0; background: none; border-radius: 7px; padding: 6px 14px; font-weight: 600; font-size: 14px; color: var(--ink-2); }
@@ -126,6 +146,20 @@ a.plink:hover { text-decoration: underline; text-underline-offset: 3px; }
 .rec { background: var(--rec); }
 .flow-bar { display: flex; gap: 2px; height: 14px; margin-top: 16px; border-radius: 4px; overflow: hidden; background: var(--surface-2); }
 .flow-bar i { display: block; height: 100%; }
+.pot-pie { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px 24px; align-items: center; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--line); }
+.pot-pie h3 { grid-column: 1 / -1; margin: 0; font-size: 14px; }
+.pot-pie svg { width: 100%; height: auto; display: block; }
+.pot-pie svg path { stroke: var(--surface); stroke-width: 2; transition: opacity .15s; }
+.pot-pie svg.hl path:not(.on) { opacity: .25; }
+.pot-pie .ctr-v { font-family: var(--mono); font-size: 12px; font-weight: 600; fill: var(--ink); }
+.pot-pie .ctr-l { font-size: 5.5px; letter-spacing: .12em; fill: var(--muted); font-weight: 600; }
+.pie-legend { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 6px 18px; }
+.pie-legend li { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 14px; cursor: default; }
+.pie-legend i { width: 10px; height: 10px; border-radius: 3px; }
+.pie-legend span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pie-legend b { font-family: var(--mono); font-weight: 600; font-size: 13px; }
+.pie-legend small { color: var(--muted); font-weight: 400; margin-left: 6px; }
+@media (max-width: 600px) { .pot-pie { grid-template-columns: minmax(0, 1fr); } .pot-pie svg { max-width: 180px; margin: 0 auto; } }
 .flow-detail { margin-top: 14px; border-top: 1px solid var(--line); padding-top: 10px; }
 .flow-detail summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--ink-2); }
 .flow-detail table { margin-top: 8px; }
@@ -169,7 +203,11 @@ nav.tabs a.on-air::after { content: ""; display: inline-block; width: 7px; heigh
 .lv-add input[type=text] { flex: 1 1 150px; }
 .lv-list { display: grid; }
 .lv-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--line); }
-.lv-row > .lv-actions:last-child { grid-column: 2; }
+.lv-row > .lv-actions + .lv-actions { grid-column: 2; }
+.lv-topoff { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--surface-2); border-radius: 8px; padding: 10px 12px; font-size: 14px; }
+.lv-topoff label { display: flex; gap: 6px; align-items: center; }
+.lv-topoff input { width: 90px; }
+.lv-topoff .tr { flex: 1 1 100%; font-weight: 600; }
 .lv-who { display: flex; gap: 10px; align-items: center; min-width: 0; grid-row: span 2; }
 .lv-who small { display: block; color: var(--ink-2); font-size: 13px; }
 .lv-actions { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; align-items: center; }
@@ -181,7 +219,7 @@ input.amt.wide { width: 128px; }
 .lv-finish { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; }
 @media (max-width: 640px) {
   .lv-row { grid-template-columns: minmax(0, 1fr); }
-  .lv-row > .lv-actions:last-child { grid-column: auto; }
+  .lv-row > .lv-actions + .lv-actions { grid-column: auto; }
   .lv-who { grid-row: auto; }
   .lv-actions, .lv-done { justify-content: flex-start; }
   .lv-actions .btn.small { padding: 8px 12px; font-size: 14px; }
@@ -239,6 +277,8 @@ input.amt.wide { width: 128px; }
 .award .label { font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; letter-spacing: .03em; line-height: 1; }
 .award .what { font-size: 12px; color: var(--muted); }
 .award .winner { display: flex; align-items: center; gap: 8px; font-weight: 600; margin-top: 4px; }
+.award .winners { display: grid; gap: 4px; }
+.award .winner.more { font-size: 13px; color: var(--muted); font-weight: 500; }
 .award .stat { font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
 
 
@@ -269,6 +309,8 @@ input.amt.wide { width: 128px; }
   table { font-size: 13px; }
   th, td { padding-left: 7px; padding-right: 7px; }
   th { letter-spacing: .04em; }
+  .ptable th, .ptable td { padding-left: 5px; padding-right: 5px; }
+  .ptable th:first-child, .ptable td:first-child { padding-left: 12px; }
   td:first-child { white-space: normal; }
   td:first-child .chip { display: none; }
   .session th, .session td { padding-left: 5px; padding-right: 5px; }
@@ -278,9 +320,12 @@ input.amt.wide { width: 128px; }
   .session .player-cell { flex-wrap: wrap; gap: 2px 6px; }
 }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th.th-wrap { white-space: normal; }
 th { text-align: left; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 8px 16px; white-space: nowrap; }
 td { padding: 8px 16px; border-top: 1px solid var(--line); white-space: nowrap; }
 td.r, th.r { text-align: right; }
+.linkbtn { background: none; border: 0; padding: 0 2px; font: inherit; color: var(--muted); text-decoration: underline; cursor: pointer; }
+.buys { display: block; font-size: 11px; color: var(--muted); font-weight: 400; white-space: normal; line-height: 1.3; margin-top: 1px; }
 .player-cell { display: flex; align-items: center; gap: 8px; }
 .session-foot { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; background: var(--surface-2); font-size: 13px; color: var(--ink-2); }
 .notes { padding: 10px 16px; font-size: 14px; color: var(--ink-2); border-top: 1px solid var(--line); white-space: pre-wrap; }
@@ -305,6 +350,36 @@ dialog::backdrop { background: rgba(8,14,11,.55); }
 .fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
 label.f { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink-2); letter-spacing: .02em; }
 .rows { display: grid; gap: 8px; }
+.game-block { display: grid; gap: 8px; }
+.game-block[hidden] { display: none; }
+.games-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.games-bar .sub { font-size: 13px; }
+.games-detail { border-top: 1px solid var(--line); }
+.games-detail > summary { cursor: pointer; padding: 10px 16px; font-size: 13px; font-weight: 600; color: var(--ink-2); list-style: none; display: flex; gap: 8px; align-items: center; }
+.games-detail > summary::-webkit-details-marker { display: none; }
+.games-detail > summary::before { content: "▸"; font-size: 11px; }
+.games-detail[open] > summary::before { content: "▾"; }
+.game-card { border-top: 1px dashed var(--line); }
+.game-card h4 { margin: 0; padding: 10px 16px 0; font-size: 13px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.live-games { display: grid; gap: 4px; font-size: 13px; color: var(--ink-2); }
+.live-games div { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.rs-list { display: grid; margin-top: 12px; }
+.rs-row { display: grid; grid-template-columns: minmax(0, 1fr) 120px auto; grid-template-areas: "who chips keep" "who res res"; gap: 6px 12px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+.rs-row .lv-who { grid-area: who; grid-row: auto; }
+.rs-row input[type=number] { grid-area: chips; width: 100%; }
+.rs-keep { grid-area: keep; display: flex; gap: 6px; align-items: center; font-size: 13px; white-space: nowrap; }
+.rs-res { grid-area: res; font-size: 14px; text-align: right; }
+.rs-res.pay { color: var(--loss); }
+.rs-res.get { color: var(--win); }
+.rs-sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin: 12px 0; }
+.rs-sum div { background: var(--surface); padding: 8px 12px; display: grid; gap: 2px; font-size: 13px; }
+.rs-sum small { font-size: 13px; font-weight: 600; }
+.rs-sum div > span { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.rs-sum b { font-family: var(--mono); font-size: 18px; font-weight: 600; }
+@media (max-width: 600px) {
+  .game-block { gap: 12px; }
+  .rs-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "who who" "chips keep" "res res"; }
+}
 .row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 80px auto; gap: 8px; align-items: center; }
 .row-head { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .row .net { font-family: var(--mono); text-align: right; font-size: 14px; }
@@ -342,7 +417,7 @@ label.f { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var
   h2 { font-size: 22px; }
   .panel-head { margin-bottom: 10px; }
   .filter-bar { gap: 6px; }
-  .filter-bar .seg { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; }
+  .filter-bar .seg { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; }
   .filter-bar .seg button { padding: 7px 2px; font-size: 13px; }
   .awards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .award { padding: 10px; gap: 4px; }
@@ -374,7 +449,6 @@ label.f { display: grid; gap: 4px; font-size: 12px; font-weight: 600; color: var
 }
 </style>
 
-
 <style>
 body { margin: 0; }
 .demo-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; padding: 8px max(16px, env(safe-area-inset-left, 0px)); background: var(--brass-soft); color: var(--ink); font-size: 13px; border-bottom: 1px solid var(--line); }
@@ -384,7 +458,7 @@ body { margin: 0; }
 <body>
 
 <div class="demo-bar">
-  <span><strong>Live demo</strong> with sample players and games. Try logging a session or running a live game; everything resets when you reload.</span>
+  <span><strong>Live demo</strong> with sample players and games. Try a live game, log a session, or set the season stakes; everything resets when you reload.</span>
   <a href="/projects/poker-session-tracker">&larr; Back to portfolio</a>
 </div>
 <header class="band">
@@ -425,6 +499,7 @@ body { margin: 0; }
         <label class="f">Date<input type="date" id="f-date" required></label>
         <label class="f">Location / host<input type="text" id="f-loc" placeholder="e.g. Mike's garage"></label>
       </div>
+      <div class="games-bar" id="games-bar"></div>
       <div class="rows" id="rows"></div>
       <div class="quick" id="quick"></div>
       <div><button type="button" class="btn small" id="add-row">+ Add player</button></div>
@@ -440,12 +515,15 @@ body { margin: 0; }
     </div>
   </form>
 </dialog>
-
-
 <script>
+// Demo only: an in-memory stand-in for the shared database, seeded with made-up players and games.
 (() => {
   const DAY = 86400000, now = Date.now();
   const iso = off => { const d = new Date(now - off * DAY); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+  // Seasons are two calendar months (Jan–Feb, Mar–Apr, ...), the same rule the app uses.
+  const seasonId = date => { const [y, m] = date.split("-").map(Number); return `${y}-${String(Math.floor((m - 1) / 2) * 2 + 1).padStart(2, "0")}`; };
+  const today = new Date(now);
+  const daysIntoSeason = Math.max(0, Math.floor((now - new Date(today.getFullYear(), Math.floor(today.getMonth() / 2) * 2, 1, 12)) / DAY));
 
   const players = {
     alex:   { name: "Alex Chen" },
@@ -457,30 +535,54 @@ body { margin: 0; }
     dana:   { name: "Dana Cruz", guest: true },
   };
 
-  // Net result per player per night, oldest to newest. Every night sums to zero.
+  // Net result per player per game, oldest night first. Every game sums to zero.
   const nights = [
-    { off: 126, loc: "Alex's place",    notes: "First night of the season.", nets: { alex: 85, jordan: -50, sam: -100, riley: 40, casey: -25, morgan: 50 } },
-    { off: 112, loc: "Jordan's garage", notes: "",                           nets: { alex: -50, jordan: 120, sam: -50, riley: -70, casey: 30, morgan: 20 } },
-    { off: 98,  loc: "Sam's basement",  notes: "",                           nets: { alex: 40, jordan: -75, sam: 60, riley: -50, casey: 25, morgan: 0 } },
-    { off: 84,  loc: "Riley's place",   notes: "Dana sat in as a guest and ran hot.", nets: { alex: -100, jordan: 30, sam: 90, riley: 15, casey: -50, morgan: -35, dana: 50 } },
-    { off: 70,  loc: "Casey's patio",   notes: "",                           nets: { alex: 70, jordan: 45, sam: -60, riley: -80, casey: 10, morgan: 15 } },
-    { off: 56,  loc: "Morgan's place",  notes: "Sam finally got paid off.",  nets: { alex: 25, jordan: -60, sam: 110, riley: -40, casey: -50, morgan: 15 } },
-    { off: 42,  loc: "Alex's place",    notes: "Pizza night.",               nets: { alex: -35, jordan: 90, sam: -50, riley: 20, casey: 30, morgan: -55 } },
-    { off: 28,  loc: "Jordan's garage", notes: "",                           nets: { alex: 60, jordan: -45, sam: 40, riley: -75, casey: 50, morgan: -30 } },
-    { off: 14,  loc: "Sam's basement",  notes: "Alex's best night yet.",     nets: { alex: 95, jordan: 20, sam: -70, riley: -45, casey: -30, morgan: 30 } },
-    { off: 3,   loc: "Riley's place",   notes: "Riley's comeback.",          nets: { alex: -20, jordan: -80, sam: 55, riley: 60, casey: 45, morgan: -60 } },
+    { off: 126, loc: "Alex's place",    notes: "First night of the season.", games: [{ alex: 85, jordan: -50, sam: -100, riley: 40, casey: -25, morgan: 50 }] },
+    { off: 112, loc: "Jordan's garage", notes: "",                           games: [{ alex: -50, jordan: 120, sam: -50, riley: -70, casey: 30, morgan: 20 }] },
+    { off: 98,  loc: "Sam's basement",  notes: "",                           games: [{ alex: 40, jordan: -75, sam: 60, riley: -50, casey: 25, morgan: 0 }] },
+    { off: 84,  loc: "Riley's place",   notes: "Dana sat in as a guest and ran hot.", games: [{ alex: -100, jordan: 30, sam: 90, riley: 15, casey: -50, morgan: -35, dana: 50 }] },
+    { off: 70,  loc: "Casey's patio",   notes: "",                           games: [{ alex: 70, jordan: 45, sam: -60, riley: -80, casey: 10, morgan: 15 }] },
+    { off: 56,  loc: "Morgan's place",  notes: "Sam finally got paid off.",  games: [{ alex: 25, jordan: -60, sam: 110, riley: -40, casey: -50, morgan: 15 }] },
+    { off: 42,  loc: "Alex's place",    notes: "Pizza night. Settled up and restarted for a second game.",
+      games: [{ alex: -50, jordan: 60, sam: -50, riley: 10, casey: 30, morgan: 0 }, { alex: 15, jordan: 30, sam: 0, riley: 10, casey: 0, morgan: -55 }] },
+    { off: 28,  loc: "Jordan's garage", notes: "",                           games: [{ alex: 60, jordan: -45, sam: 40, riley: -75, casey: 50, morgan: -30 }] },
+    { off: 14,  loc: "Sam's basement",  notes: "Alex's best night yet.",     games: [{ alex: 95, jordan: 20, sam: -70, riley: -45, casey: -30, morgan: 30 }] },
+    { off: 3,   loc: "Riley's place",   notes: "Riley's comeback.",          games: [{ alex: -20, jordan: -80, sam: 55, riley: 60, casey: 45, morgan: -60 }] },
   ];
   const buyInFor = net => net < 0 ? Math.max(50, Math.ceil(-net / 50) * 50) : (net >= 90 ? 100 : 50);
+  const entryFor = (playerId, net) => {
+    const b = buyInFor(net), e = { playerId, buyIn: b, cashOut: b + net };
+    if (b > 50) e.buys = Array(b / 50).fill(50); // separate $50 rebuys
+    return e;
+  };
+  const merge = list => {
+    const m = new Map();
+    for (const e of list) {
+      const x = m.get(e.playerId) || { playerId: e.playerId, buyIn: 0, cashOut: 0, b: [] };
+      x.buyIn += e.buyIn; x.cashOut += e.cashOut; x.b.push(...(e.buys || [e.buyIn]));
+      m.set(e.playerId, x);
+    }
+    return [...m.values()].map(({ b, ...x }) => b.length > 1 ? { ...x, buys: b } : x);
+  };
 
   const cols = { players: new Map(), sessions: new Map(), live: new Map(), meta: new Map() };
   Object.keys(players).forEach((id, i) => cols.players.set(id, { guest: false, ...players[id], createdAt: now - 200 * DAY + i * 1000 }));
   nights.forEach((n, i) => {
-    const t = now - n.off * DAY;
-    cols.sessions.set("night" + (i + 1), {
-      date: iso(n.off), location: n.loc, notes: n.notes, createdAt: t, updatedAt: t,
-      entries: Object.entries(n.nets).map(([playerId, net]) => { const b = buyInFor(net); return { playerId, buyIn: b, cashOut: b + net }; }),
-    });
+    // Keep the newest night inside the current season, so its card always has standings.
+    const off = i === nights.length - 1 ? Math.min(n.off, daysIntoSeason) : n.off, t = now - off * DAY;
+    const games = n.games.map(g => Object.entries(g).map(([pid, net]) => entryFor(pid, net)));
+    const doc = { date: iso(off), location: n.loc, notes: n.notes, entries: games.length > 1 ? merge(games.flat()) : games[0], createdAt: t, updatedAt: t };
+    if (games.length > 1) doc.games = games.map(entries => ({ entries }));
+    cols.sessions.set("night" + (i + 1), doc);
   });
+  // Stakes for the current season and the two before it, newest first.
+  const STAKES = [
+    { top: "$5 from everyone", bottom: "Host the next game and buy pizza" },
+    { top: "Picks where the next game is", bottom: "Bring the snacks all season" },
+    { top: "A custom chip set", bottom: "Deal every hand of the first game" },
+  ];
+  const seasonIds = [...new Set([iso(0), ...[...cols.sessions.values()].map(s => s.date)].map(seasonId))].sort().reverse();
+  cols.meta.set("seasons", { stakes: Object.fromEntries(seasonIds.slice(0, STAKES.length).map((id, i) => [id, STAKES[i]])) });
   // A game already in progress, so the Live tab has something to show.
   cols.meta.set("live", { active: true, date: iso(0), location: "Casey's patio", defaultBuyIn: 50, startedAt: now - 3 * 3600000 });
   [["alex", [50, 50], null], ["jordan", [50], 135], ["riley", [50, 50, 50], null], ["casey", [50], 20], ["morgan", [50], null]]
@@ -514,7 +616,7 @@ body { margin: 0; }
 <script>
 (() => {
 const $ = (s, el = document) => el.querySelector(s);
-const RANGES_KEYS = () => ["week", "month", "year", "all"];
+const RANGES_KEYS = () => ["week", "month", "season", "year", "all"];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const round = v => Math.round(v * 100) / 100;
 const num = v => { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; };
@@ -545,6 +647,21 @@ const MEDAL_NAMES = ["1st place", "2nd place", "3rd place"];
 const medal = rank => rank >= 1 && rank <= 3 ? `<svg class="medal m${rank}" viewBox="0 0 24 30" role="img" aria-label="${MEDAL_NAMES[rank - 1]}"><path d="M5 0h5l4 12H9z" fill="var(--felt)"/><path d="M14 0h5l-4 12h-5z" fill="var(--loss)"/><circle class="disc" cx="12" cy="20" r="8.5"/><path class="shine" d="M6.5 17a6 6 0 0 1 5-4.5" stroke="rgba(255,255,255,.55)" stroke-width="1.5" fill="none" stroke-linecap="round"/><text x="12" y="23.5" text-anchor="middle">${rank}</text></svg>` : "";
 const chip = pid => `<span class="chip" style="--c:${colorOf(pid)}"><span>${esc(initials(nameOf(pid)))}</span></span>`;
 
+// Each separate buy-in for an entry (older sessions only stored the total).
+const buysOf = e => (e.buys || []).length ? e.buys.map(num) : num(e.buyIn) || e.buyIn === 0 ? [num(e.buyIn)] : [];
+const buysField = arr => { arr = arr.map(num).map(round); return arr.length > 1 ? { buys: arr } : {}; };
+const buyCell = e => { const b = (e.buys || []).map(num); return `${money(num(e.buyIn))}${b.length > 1 ? `<small class="buys">${b.map(money).join(" + ")}</small>` : ""}`; };
+// Combine per-game entries into one row per player (night totals).
+function mergeEntries(list) {
+  const m = new Map();
+  for (const e of list) {
+    const x = m.get(e.playerId) || { playerId: e.playerId, buyIn: 0, cashOut: 0, b: [] };
+    x.buyIn = round(x.buyIn + num(e.buyIn)); x.cashOut = round(x.cashOut + num(e.cashOut)); x.b.push(...buysOf(e));
+    m.set(e.playerId, x);
+  }
+  return [...m.values()].map(({ b, ...x }) => ({ ...x, ...buysField(b) }));
+}
+const gamesOf = s => (s.games || []).length > 1 ? s.games : null;
 function sessionInfo(s) {
   const entries = s.entries || [];
   const totalIn = round(entries.reduce((a, e) => a + num(e.buyIn), 0));
@@ -552,17 +669,104 @@ function sessionInfo(s) {
   return { totalIn, totalOut, diff: round(totalOut - totalIn) };
 }
 
-const RANGES = { week: "This week", month: "This month", year: "This year", all: "All time" };
+const RANGES = { week: "This week", month: "This month", season: "This season", year: "This year", all: "All time" };
+const RANGE_BTN = { week: "Week", month: "Month", season: "Season", year: "Year", all: "All time" };
 const isoLocal = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 function rangeStart(r) {
   const d = new Date(); d.setHours(12, 0, 0, 0);
   if (r === "week") d.setDate(d.getDate() - (d.getDay() + 6) % 7); // weeks start Monday
   else if (r === "month") d.setDate(1);
+  else if (r === "season") { const ps = pastSeason(); if (ps) return ps.start; d.setMonth(Math.floor(d.getMonth() / 2) * 2, 1); }
   else if (r === "year") d.setMonth(0, 1);
   else return "";
   return isoLocal(d);
 }
+// Seasons are two calendar months: Jan–Feb, Mar–Apr, May–Jun, Jul–Aug, Sep–Oct, Nov–Dec.
+const MON = i => new Date(2000, i, 1).toLocaleDateString(undefined, { month: "short" });
+function seasonOf(iso) {
+  const [y, m] = (iso || todayISO()).split("-").map(Number), sm = Math.floor((m - 1) / 2) * 2;
+  const pad = n => String(n).padStart(2, "0");
+  return { id: `${y}-${pad(sm + 1)}`, idx: y * 6 + sm / 2, start: `${y}-${pad(sm + 1)}-01`, end: isoLocal(new Date(y, sm + 2, 0, 12)), label: `${MON(sm)}–${MON(sm + 1)} ${y}` };
+}
+function seasonNo(se) {
+  const first = state.sessions.reduce((a, s) => s.date && (!a || s.date < a) ? s.date : a, "");
+  return first ? se.idx - seasonOf(first).idx + 1 : 1;
+}
+// Regulars' season totals for a set of sessions, best first.
+function seasonTable(sessions) {
+  const t = {};
+  for (const s of sessions) for (const e of s.entries || []) {
+    if (!state.players[e.playerId] || isGuest(e.playerId)) continue;
+    const x = t[e.playerId] || (t[e.playerId] = { id: e.playerId, total: 0, n: 0 });
+    x.total = round(x.total + num(e.cashOut) - num(e.buyIn)); x.n++;
+  }
+  return Object.values(t).sort((a, b) => b.total - a.total);
+}
+// Finished seasons with a champion and a last place.
+function seasonHistory() {
+  const cur = seasonOf(todayISO()).id, by = {};
+  for (const s of state.sessions) { if (!s.date) continue; const se = seasonOf(s.date); if (se.id === cur) continue; (by[se.id] || (by[se.id] = { se, sessions: [] })).sessions.push(s); }
+  return Object.values(by).sort((a, b) => b.se.idx - a.se.idx).map(x => {
+    const tab = seasonTable(x.sessions);
+    return { ...x, no: seasonNo(x.se), tab, champ: tab.length >= 2 ? tab[0] : null, last: tab.length >= 2 ? tab[tab.length - 1] : null };
+  });
+}
+const stakesFor = id => state.seasonsMeta?.stakes?.[id] || {};
+function seasonCardHTML() {
+  const se = seasonOf(todayISO()), no = seasonNo(se);
+  const sessions = state.sessions.filter(s => s.date && s.date >= se.start && s.date <= se.end);
+  const tab = seasonTable(sessions), st = stakesFor(se.id);
+  const day = 864e5, startT = new Date(se.start + "T12:00:00"), endT = new Date(se.end + "T12:00:00"), nowT = new Date(todayISO() + "T12:00:00");
+  const left = Math.round((endT - nowT) / day), totalDays = Math.round((endT - startT) / day) + 1;
+  const pct = Math.min(100, Math.round((totalDays - left) / totalDays * 100));
+  const lead = tab.length ? tab[0] : null, last = tab.length >= 2 ? tab[tab.length - 1] : null;
+  const line = p => p ? `<div class="who-line">${chip(p.id)}<a class="plink" href="#p-${p.id}">${esc(nameOf(p.id))}</a><span class="money ${cls(p.total)}">${signed(p.total)}</span></div>` : `<div class="who-line"><span class="sub">Nobody yet</span></div>`;
+  const editing = state.editingStakes;
+  const stakes = editing ? `<div class="stakes-edit">
+      <label class="f">Season winner gets<input type="text" id="st-top" maxlength="80" placeholder="e.g. Everyone chips in $5" value="${esc(st.top || "")}"></label>
+      <label class="f">Last place has to<input type="text" id="st-bottom" maxlength="80" placeholder="e.g. Host the next game and buy pizza" value="${esc(st.bottom || "")}"></label>
+      <div class="add-row"><button class="btn primary" data-act="stakes-save">Save stakes</button><button class="btn" data-act="stakes-cancel">Cancel</button></div></div>` : "";
+  return `<section class="panel season-card">
+    <div class="season-top"><h2>Season ${no} · ${se.label}</h2><span class="left">${left === 0 ? "Last day!" : `${left} day${left === 1 ? "" : "s"} left`} · ${sessions.length} night${sessions.length === 1 ? "" : "s"} played</span></div>
+    <div class="season-prog" role="img" aria-label="${pct}% of the season gone"><i style="width:${pct}%"></i></div>
+    <div class="season-ends">
+      <div class="season-end first"><span><span class="spoon" aria-hidden="true">🏆</span> Leading</span>${line(lead)}<div class="stake">${st.top ? `Wins: ${esc(st.top)}` : "No prize set"}</div></div>
+      <div class="season-end last"><span><span class="spoon" aria-hidden="true">🥄</span> In last</span>${line(last)}<div class="stake">${st.bottom ? `Has to: ${esc(st.bottom)}` : "No penalty set"}</div></div>
+    </div>
+    ${stakes}
+    <div class="season-foot">${state.range === "season" ? "" : `<button class="btn small" data-act="range" data-range="season">Show season standings</button>`}${editing ? "" : `<button class="btn small w" data-act="stakes-edit">${st.top || st.bottom ? "Edit stakes" : "Set the stakes"}</button>`}<span class="sub">Ends ${fmtDate(se.end, { month: "short", day: "numeric" })}. Regulars only. Standings reset when the next season starts.</span></div>
+  </section>`;
+}
+function seasonHistoryHTML() {
+  const H = seasonHistory().filter(h => h.champ);
+  if (!H.length) return "";
+  const rows = H.map(h => { const st = stakesFor(h.se.id); return `<tr><td><b>Season ${h.no}</b><br><span class="sub">${h.se.label}</span></td>
+    <td><div class="player-cell">${medal(1)}${chip(h.champ.id)}<a class="plink" href="#p-${h.champ.id}">${esc(nameOf(h.champ.id))}</a> <span class="money pos">${signed(h.champ.total)}</span></div>${st.top ? `<span class="sub">Won: ${esc(st.top)}</span>` : ""}</td>
+    <td><div class="player-cell"><span class="spoon" aria-hidden="true">🥄</span>${chip(h.last.id)}<a class="plink" href="#p-${h.last.id}">${esc(nameOf(h.last.id))}</a> <span class="money neg">${signed(h.last.total)}</span></div>${st.bottom ? `<span class="sub">Had to: ${esc(st.bottom)}</span>` : ""}</td>
+    <td class="r num opt">${h.sessions.length}</td><td class="r"><button class="btn small" data-act="range" data-range="season" data-season="${h.se.id}">View</button></td></tr>`; }).join("");
+  return `<section class="panel" style="padding:0"><div class="panel-head" style="padding:16px 16px 0"><h2>Season history</h2><span class="sub">Champions and last places</span></div>
+    <div class="table-scroll"><table class="season-hist"><thead><tr><th>Season</th><th>Champion</th><th>Last place</th><th class="r opt">Nights</th><th></th></tr></thead><tbody>${rows}</tbody></table></div></section>`;
+}
+function seasonTitles(pid) {
+  const H = seasonHistory().filter(h => h.champ);
+  return { won: H.filter(h => h.champ.id === pid), last: H.filter(h => h.last.id === pid) };
+}
+// A past season picked in the filter (null means the current one).
+function pastSeason() {
+  if (state.range !== "season" || !state.seasonPick || state.seasonPick === seasonOf(todayISO()).id) return null;
+  return seasonOf(state.seasonPick + "-15");
+}
+const rangeEnd = r => r === "season" && pastSeason() ? pastSeason().end : "";
+const rangeLabel = () => { const ps = pastSeason(); return ps ? `Season ${seasonNo(ps)} (${ps.label})` : RANGES[state.range]; };
+const rangeLabelLc = () => pastSeason() ? rangeLabel() : RANGES[state.range].toLowerCase();
+function seasonOptions() {
+  const cur = seasonOf(todayISO()), by = { [cur.id]: cur };
+  for (const s of state.sessions) if (s.date) { const se = seasonOf(s.date); by[se.id] = se; }
+  return Object.values(by).sort((a, b) => b.idx - a.idx);
+}
 function rangeNote(r) {
+  const ps = r === "season" && pastSeason();
+  if (ps) return `${fmtDate(ps.start, { month: "short", day: "numeric" })} – ${fmtDate(ps.end, { month: "short", day: "numeric", year: "numeric" })} · final standings`;
   const st = rangeStart(r);
   return st ? `since ${fmtDate(st, { weekday: r === "week" ? "short" : undefined, month: "short", day: "numeric", year: r === "year" ? "numeric" : undefined })}` : "every night on record";
 }
@@ -585,12 +789,36 @@ function moneyFlow(sessions) {
   const changedHands = round(Object.values(up).reduce((a, v) => a + Math.max(0, v), 0));
   return { pot: round(pot), fresh: round(fresh), recycled: round(recycled), changedHands, byPlayer: Object.values(by).sort((a, b) => b.buyIn - a.buyIn) };
 }
+function potPieHTML(f) {
+  const regs = f.byPlayer.filter(p => !isGuest(p.id) && p.buyIn > 0).sort((a, b) => b.buyIn - a.buyIn)
+    .map(p => ({ key: p.id, label: nameOf(p.id), v: p.buyIn, color: colorOf(p.id) }));
+  const guests = f.byPlayer.filter(p => isGuest(p.id));
+  const gTotal = round(guests.reduce((a, p) => a + p.buyIn, 0));
+  const slices = gTotal > 0 ? [...regs, { key: "guests", label: `Guests (${guests.length})`, v: gTotal, color: "var(--s-other)" }] : regs;
+  if (!slices.length) return "";
+  const R = 50, r = 31, cx = 60, cy = 60;
+  const pt = (a, rad) => `${(cx + rad * Math.sin(a)).toFixed(2)} ${(cy - rad * Math.cos(a)).toFixed(2)}`;
+  let a0 = 0;
+  const paths = slices.map(sl => {
+    const frac = sl.v / f.pot, a1 = a0 + frac * Math.PI * 2;
+    const d = frac >= 0.9999
+      ? `M${pt(0, R)} A${R} ${R} 0 1 1 ${pt(Math.PI, R)} A${R} ${R} 0 1 1 ${pt(0, R)} M${pt(0, r)} A${r} ${r} 0 1 0 ${pt(Math.PI, r)} A${r} ${r} 0 1 0 ${pt(0, r)}Z`
+      : `M${pt(a0, R)} A${R} ${R} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${pt(a1, R)} L${pt(a1, r)} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 0 ${pt(a0, r)}Z`;
+    a0 = a1;
+    return `<path d="${d}" fill="${sl.color}" fill-rule="evenodd" data-slice="${sl.key}"><title>${esc(sl.label)}: ${money(sl.v)} (${(frac * 100).toFixed(1)}%)</title></path>`;
+  }).join("");
+  const pct = v => { const x = v / f.pot * 100; return x < 1 && x > 0 ? "<1%" : Math.round(x) + "%"; };
+  const legend = slices.map(sl => `<li data-slice="${sl.key}"><i style="background:${sl.color}"></i><span>${sl.key === "guests" ? esc(sl.label) : `<a class="plink" href="#p-${sl.key}">${esc(sl.label)}</a>`}</span><b>${pct(sl.v)}<small>${money(sl.v)}</small></b></li>`).join("");
+  return `<div class="pot-pie"><h3>Who put money in the pot</h3>
+    <svg viewBox="0 0 120 120" role="img" aria-label="Share of all buy-ins by player">${paths}<text class="ctr-l" x="60" y="53" text-anchor="middle">TOTAL POT</text><text class="ctr-v" x="60" y="68" text-anchor="middle">${money(f.pot)}</text></svg>
+    <ul class="pie-legend">${legend}</ul></div>`;
+}
 function flowHTML(C) {
   const f = C.flow; if (!f.pot) return "";
   const pf = Math.round(f.fresh / f.pot * 100), pr = 100 - pf;
   const rows = f.byPlayer.map(p => `<tr><td><div class="player-cell">${chip(p.id)}<a class="plink" href="#p-${p.id}">${esc(nameOf(p.id))}</a></div></td><td class="r money">${money(p.buyIn)}</td><td class="r money">${money(p.fresh)}</td><td class="r money">${money(p.recycled)}</td><td class="r num opt2">${p.buyIn ? Math.round(p.recycled / p.buyIn * 100) : 0}%</td></tr>`).join("");
   return `<section class="panel">
-    <div class="panel-head"><h2>Where the pot came from</h2><span class="sub">${RANGES[state.range]}</span></div>
+    <div class="panel-head"><h2>Where the pot came from</h2><span class="sub">${rangeLabel()}</span></div>
     <div class="flow-nums">
       <div><span>Total pot</span><b class="money">${money(f.pot)}</b><small>Every buy-in added up</small></div>
       <div><span><i class="key fresh"></i>New money</span><b class="money">${money(f.fresh)}</b><small>${pf}% · from players' own pockets</small></div>
@@ -599,13 +827,14 @@ function flowHTML(C) {
     </div>
     <div class="flow-bar" role="img" aria-label="${pf}% new money, ${pr}% recycled"><i class="fresh" style="width:${pf}%"></i><i class="rec" style="width:${pr}%"></i></div>
     <p class="sub" style="margin:10px 0 0;max-width:70ch">Only ${money(f.fresh)} of the ${money(f.pot)} that crossed the table came out of anyone's pocket. The rest was money someone had already won and bought back in with. A buy-in counts as recycled up to however much that player was up at the time.</p>
+    ${potPieHTML(f)}
     <details class="flow-detail"><summary>By player</summary><div class="table-scroll"><table>
       <thead><tr><th>Player</th><th class="r">Bought in</th><th class="r">Own pocket</th><th class="r">Recycled</th><th class="r opt2">% recycled</th></tr></thead><tbody>${rows}</tbody></table></div></details>
   </section>`;
 }
 function compute(range = state.range, dropLast = false) {
-  const from = rangeStart(range);
-  let sessions = state.sessions.filter(s => !from || (s.date || "") >= from).sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.createdAt || 0) - (b.createdAt || 0));
+  const from = rangeStart(range), to = rangeEnd(range);
+  let sessions = state.sessions.filter(s => (!from || (s.date || "") >= from) && (!to || (s.date || "") <= to)).sort((a, b) => (a.date || "").localeCompare(b.date || "") || (a.createdAt || 0) - (b.createdAt || 0));
   if (dropLast) sessions = sessions.slice(0, -1);
   const stats = {};
   for (const p of playerOrder()) stats[p.id] = { id: p.id, name: p.name, guest: !!p.guest, results: [] };
@@ -637,30 +866,38 @@ function awards(list) {
   const played = list.filter(p => p.n > 0 && !p.guest);
   if (!played.length) return [];
   const multi = played.filter(p => p.n >= 3);
-  const pick = (arr, f, dir = 1) => arr.length ? arr.reduce((m, p) => (f(p) - f(m)) * dir > 0 ? p : m) : null;
+  // Everyone tied for the best value (dir = -1 for lowest).
+  const key = v => Math.round(v * 1e4);
+  const pick = (arr, f, dir = 1) => {
+    if (!arr.length) return [];
+    const best = arr.reduce((m, p) => (f(p) - f(m)) * dir > 0 ? p : m);
+    return arr.filter(p => key(f(p)) === key(f(best))).sort((x, y) => x.name.localeCompare(y.name));
+  };
   const out = [];
-  const add = (label, what, p, stat) => p && out.push({ label, what, p, stat });
-  add("Chip Leader", "Highest overall profit", pick(played, p => p.total), signed(pick(played, p => p.total).total));
+  const add = (label, what, ps, stat) => ps.length && out.push({ label, what, p: ps[0], ps, stat: ps.length > 1 ? `${stat} · ${ps.length}-way tie` : stat });
+  const day = d => fmtDate(d, { month: "short", day: "numeric" });
+  const top = pick(played, p => p.total);
+  add("Chip Leader", "Highest overall profit", top, signed(top[0].total));
   const low = pick(played, p => p.total, -1);
-  if (low.total < 0) add("The Donor", "Most generous to the table", low, signed(low.total));
+  if (low[0].total < 0) add("The Donor", "Most generous to the table", low, signed(low[0].total));
   const steady = pick(multi, p => p.sd, -1);
-  add("Steady Hand", "Most consistent results (3+ nights)", steady, steady && `±${money(steady.sd)} swing per night`);
+  if (steady.length) add("Steady Hand", "Most consistent results (3+ nights)", steady, `±${money(steady[0].sd)} swing per night`);
   const wild = pick(multi.length ? multi : played.filter(p => p.n > 1), p => p.sd);
-  add("Rollercoaster", "Wildest night-to-night swings", wild, wild && `±${money(wild.sd)} swing per night`);
+  if (wild.length) add("Rollercoaster", "Wildest night-to-night swings", wild, `±${money(wild[0].sd)} swing per night`);
   const whale = pick(played, p => p.avgIn);
-  add("Whale", "Biggest average buy-in", whale, `${money(whale.avgIn)} per night`);
+  add("Whale", "Biggest average buy-in", whale, `${money(whale[0].avgIn)} per night`);
   const bestNight = pick(played, p => p.best.net);
-  if (bestNight.best.net > 0) add("Monster Night", "Biggest single-night win", bestNight, `${signed(bestNight.best.net)} on ${fmtDate(bestNight.best.date, { month: "short", day: "numeric" })}`);
+  if (bestNight[0].best.net > 0) add("Monster Night", "Biggest single-night win", bestNight, bestNight.length > 1 ? signed(bestNight[0].best.net) : `${signed(bestNight[0].best.net)} on ${day(bestNight[0].best.date)}`);
   const worstNight = pick(played, p => p.worst.net, -1);
-  if (worstNight.worst.net < 0) add("Bad Beat", "Roughest single night", worstNight, `${signed(worstNight.worst.net)} on ${fmtDate(worstNight.worst.date, { month: "short", day: "numeric" })}`);
+  if (worstNight[0].worst.net < 0) add("Bad Beat", "Roughest single night", worstNight, worstNight.length > 1 ? signed(worstNight[0].worst.net) : `${signed(worstNight[0].worst.net)} on ${day(worstNight[0].worst.date)}`);
   const heater = pick(played, p => p.streak);
-  if (heater.streak >= 2) add("Heater", "Longest winning streak", heater, `${heater.streak} winning nights in a row`);
+  if (heater[0].streak >= 2) add("Heater", "Longest winning streak", heater, `${heater[0].streak} winning nights in a row`);
   const icy = pick(played, p => p.coldStreak);
-  if (icy.coldStreak >= 2) add("Ice Cold", "Longest losing streak", icy, `${icy.coldStreak} losing nights in a row`);
+  if (icy[0].coldStreak >= 2) add("Ice Cold", "Longest losing streak", icy, `${icy[0].coldStreak} losing nights in a row`);
   const sharp = pick(multi, p => p.winRate);
-  add("Sharpshooter", "Best win rate (3+ nights)", sharp, sharp && `Won ${Math.round(sharp.winRate * 100)}% of nights`);
+  if (sharp.length) add("Sharpshooter", "Best win rate (3+ nights)", sharp, `Won ${Math.round(sharp[0].winRate * 100)}% of nights`);
   const iron = pick(played, p => p.n);
-  add("Iron Seat", "Most nights played", iron, `${iron.n} nights`);
+  add("Iron Seat", "Most nights played", iron, `${iron[0].n} night${iron[0].n === 1 ? "" : "s"}`);
   return out;
 }
 
@@ -674,7 +911,7 @@ function renderHouse(C) {
 function render() {
   document.body.classList.toggle("readonly", !state.canWrite);
   const view = $("#view");
-  const keep = [...view.querySelectorAll("input[id], textarea[id], select[id]")].filter(el => el.type !== "checkbox").map(el => [el.id, el.value]);
+  const keep = [...view.querySelectorAll("input[id], textarea[id], select[id]")].map(el => [el.id, el.type === "checkbox" ? el.checked : el.value]);
   const focusId = view.contains(document.activeElement) ? document.activeElement.id : null;
   if (state.noDb) {
     view.innerHTML = `<div class="notice">The shared ledger only loads when this page is opened on claude.ai while signed in. Open it from the link you were sent.</div>`;
@@ -693,7 +930,7 @@ function render() {
   else if (state.tab === "live") html += liveHTML();
   else html += playersHTML(C, all);
   view.innerHTML = html;
-  for (const [id, v] of keep) { const el = document.getElementById(id); if (el && view.contains(el)) el.value = v; }
+  for (const [id, v] of keep) { const el = document.getElementById(id); if (el && view.contains(el)) { if (el.type === "checkbox") el.checked = v; else el.value = v; } }
   if (focusId) document.getElementById(focusId)?.focus();
   if (state.tab === "live") afterLiveRender();
   if (state.tab === "standings" && C.sessions.length) drawChart(C);
@@ -705,11 +942,11 @@ function emptyHTML(title, text, btn = true) {
 }
 
 function filterBar(C) {
-  return `<div class="filter-bar"><div class="seg" role="group" aria-label="Time range">${Object.entries(RANGES).map(([k, l]) => `<button type="button" data-act="range" data-range="${k}" aria-pressed="${state.range === k}">${l}</button>`).join("")}</div><span class="sub">${C.sessions.length} night${C.sessions.length === 1 ? "" : "s"} ${rangeNote(state.range)}</span></div>`;
+  return `<div class="filter-bar"><div class="seg" role="group" aria-label="Time range">${Object.keys(RANGES).map(k => `<button type="button" data-act="range" data-range="${k}" aria-pressed="${state.range === k}">${RANGE_BTN[k]}</button>`).join("")}</div>${state.range === "season" ? (() => { const cur = seasonOf(todayISO()).id, sel = pastSeason()?.id || cur; return `<select class="season-pick" data-season-pick aria-label="Which season">${seasonOptions().map(se => `<option value="${se.id}" ${se.id === sel ? "selected" : ""}>Season ${seasonNo(se)} · ${se.label}${se.id === cur ? " (now)" : ""}</option>`).join("")}</select>`; })() : ""}<span class="sub">${C.sessions.length} night${C.sessions.length === 1 ? "" : "s"} ${rangeNote(state.range)}</span></div>`;
 }
 function standingsHTML(C) {
   if (!state.sessions.length) return emptyHTML("No hands dealt yet", "Log your first night and the standings, chart and awards fill in from there.");
-  if (!C.sessions.length) return filterBar(C) + emptyHTML(`Nothing ${RANGES[state.range].toLowerCase()} yet`, "No games logged in this range. Pick a longer range or log tonight's game.");
+  if (!C.sessions.length) return seasonCardHTML() + filterBar(C) + emptyHTML(`Nothing ${rangeLabelLc()} yet`, "No games logged in this range. Pick a longer range or log tonight's game.") + seasonHistoryHTML();
   const ranked = C.list.filter(p => p.n > 0 && !p.guest).sort((a, b) => b.total - a.total);
   const maxAbs = Math.max(1, ...ranked.map(p => Math.abs(p.total)));
   // Position change since before the most recent game in this range
@@ -729,13 +966,13 @@ function standingsHTML(C) {
     const bar = p.total >= 0 ? `left:50%;width:${w}%;background:var(--win)` : `right:50%;width:${w}%;background:var(--loss)`;
     return `<li class="${i < 3 ? "top" : ""}"><span class="rank">${i < 3 ? medal(i + 1) : i + 1}</span>${chip(p.id)}<div class="who"><b><a class="plink" href="#p-${p.id}">${esc(p.name)}</a></b><small>${p.n} night${p.n === 1 ? "" : "s"} · ${Math.round(p.winRate * 100)}% winning</small><div class="bar"><i style="${bar}"></i></div></div><div class="right"><span class="total ${cls(p.total)}">${signed(p.total)}</span>${mv(moves[p.id])}</div></li>`;
   }).join("");
-  const aw = awards(C.list).map(a => `<div class="award"><div class="label">${a.label}</div><div class="what">${a.what}</div><div class="winner">${chip(a.p.id)}<a class="plink" href="#p-${a.p.id}">${esc(a.p.name)}</a></div><div class="stat">${esc(a.stat)}</div></div>`).join("");
-  return filterBar(C) + `
+  const aw = awards(C.list).map(a => `<div class="award"><div class="label">${a.label}</div><div class="what">${a.what}</div><div class="winners">${a.ps.slice(0, 4).map(p => `<div class="winner">${chip(p.id)}<a class="plink" href="#p-${p.id}">${esc(p.name)}</a></div>`).join("")}${a.ps.length > 4 ? `<div class="winner more">+${a.ps.length - 4} more</div>` : ""}</div><div class="stat">${esc(a.stat)}</div></div>`).join("");
+  return seasonCardHTML() + filterBar(C) + `
   <div class="grid-2">
-    <section class="panel"><div class="panel-head"><h2>Leaderboard</h2><span class="sub">${RANGES[state.range]} profit, regulars only${C.sessions.length >= 2 ? ` · arrows show moves since the ${lastDate} game` : ""}</span></div><ol class="board">${board}</ol></section>
+    <section class="panel"><div class="panel-head"><h2>Leaderboard</h2><span class="sub">${rangeLabel()} profit, regulars only${C.sessions.length >= 2 ? ` · arrows show moves since the ${lastDate} game` : ""}</span></div><ol class="board">${board}</ol></section>
     <section class="panel"><div class="panel-head"><h2>Superlatives</h2><span class="sub">Bragging rights, updated every night</span></div><div class="awards">${aw}</div></section>
   </div>
-  <section class="panel"><div class="panel-head"><div><h2>Running totals</h2><span class="sub">Profit after each night</span></div><div class="chart-ctl" id="chart-ctl"></div></div><div class="chart-box" id="chart"></div><div class="legend" id="legend"></div></section>` + flowHTML(C);
+  <section class="panel"><div class="panel-head"><div><h2>Running totals</h2><span class="sub">Profit after each night</span></div><div class="chart-ctl" id="chart-ctl"></div></div><div class="chart-box" id="chart"></div><div class="legend" id="legend"></div></section>` + flowHTML(C) + seasonHistoryHTML();
 }
 
 function sessionsHTML(C) {
@@ -746,13 +983,16 @@ function sessionsHTML(C) {
     const info = sessionInfo(s);
     const rows = (s.entries || []).slice().sort((a, b) => (num(b.cashOut) - num(b.buyIn)) - (num(a.cashOut) - num(a.buyIn))).map(e => {
       const net = round(num(e.cashOut) - num(e.buyIn));
-      return `<tr><td><div class="player-cell">${chip(e.playerId)}<a class="plink" href="#p-${e.playerId}">${esc(nameOf(e.playerId))}</a>${isGuest(e.playerId) ? ` <span class="pill guest">Guest</span>` : ""}</div></td><td class="r money">${money(num(e.buyIn))}</td><td class="r money">${money(num(e.cashOut))}</td><td class="r money ${cls(net)}">${signed(net)}</td></tr>`;
+      return `<tr><td><div class="player-cell">${chip(e.playerId)}<a class="plink" href="#p-${e.playerId}">${esc(nameOf(e.playerId))}</a>${isGuest(e.playerId) ? ` <span class="pill guest">Guest</span>` : ""}</div></td><td class="r money">${buyCell(e)}</td><td class="r money">${money(num(e.cashOut))}</td><td class="r money ${cls(net)}">${signed(net)}</td></tr>`;
     }).join("");
-    const pill = info.diff === 0
+    const G = gamesOf(s);
+    const gOff = G ? G.map((g, i) => ({ i, d: sessionInfo(g).diff })).find(x => x.d !== 0) : null;
+    const pill = info.diff === 0 && gOff ? `<span class="pill bad">Game ${gOff.i + 1} off by ${money(Math.abs(gOff.d))}</span>`
+      : info.diff === 0
       ? `<span class="pill ok">✓ In and out match</span>`
       : `<span class="pill bad">Off by ${money(Math.abs(info.diff))}: ${info.diff > 0 ? "more cashed out than bought in" : "more bought in than cashed out"}</span>`;
     const top = (s.entries || []).reduce((m, e) => { const n = num(e.cashOut) - num(e.buyIn); return !m || n > m.n ? { id: e.playerId, n } : m; }, null);
-    const summary = `${(s.entries || []).length} players · ${money(info.totalIn)} pot${top && top.n > 0 ? ` · Top: ${esc(nameOf(top.id))} ${signed(top.n)}` : ""}`;
+    const summary = `${G ? G.length + " games · " : ""}${(s.entries || []).length} players · ${money(info.totalIn)} pot${top && top.n > 0 ? ` · Top: ${esc(nameOf(top.id))} ${signed(top.n)}` : ""}`;
     return `<details class="session" data-sid="${s.id}" ${state.open.has(s.id) ? "open" : ""}>
       <summary class="session-head"><span class="chev" aria-hidden="true"></span><span class="date">${fmtDate(s.date)}</span>
         ${s.location ? `<span class="meta">${esc(s.location)}</span>` : ""}
@@ -760,7 +1000,8 @@ function sessionsHTML(C) {
         ${pill}
         <span class="actions"><button class="btn small w" data-act="edit" data-sid="${s.id}">Edit</button></span>
       </summary>
-      <div class="table-scroll"><table><thead><tr><th>Player</th><th class="r">Buy-in</th><th class="r">Cash-out</th><th class="r">Net</th></tr></thead><tbody>${rows}</tbody></table></div>
+      <div class="table-scroll"><table><thead><tr><th>${G ? "Whole night" : "Player"}</th><th class="r">Buy-in</th><th class="r">Cash-out</th><th class="r">Net</th></tr></thead><tbody>${rows}</tbody></table></div>
+      ${G ? gamesBreakdown(G) : ""}
       ${s.notes ? `<div class="notes">${esc(s.notes)}</div>` : ""}
       <div class="session-foot"><span>${(s.entries || []).length} players</span><span>Money in <b class="money">${money(info.totalIn)}</b></span><span>Money out <b class="money">${money(info.totalOut)}</b></span></div>
     </details>`;
@@ -768,9 +1009,20 @@ function sessionsHTML(C) {
   return head + `<div class="sessions">${cards}</div>`;
 }
 
+function gamesBreakdown(G) {
+  const cards = G.map((g, i) => {
+    const gi = sessionInfo(g);
+    const rows = (g.entries || []).slice().sort((a, b) => (num(b.cashOut) - num(b.buyIn)) - (num(a.cashOut) - num(a.buyIn))).map(e => {
+      const net = round(num(e.cashOut) - num(e.buyIn));
+      return `<tr><td><div class="player-cell">${chip(e.playerId)}<a class="plink" href="#p-${e.playerId}">${esc(nameOf(e.playerId))}</a></div></td><td class="r money">${buyCell(e)}</td><td class="r money">${money(num(e.cashOut))}</td><td class="r money ${cls(net)}">${signed(net)}</td></tr>`;
+    }).join("");
+    return `<div class="game-card"><h4>Game ${i + 1} ${gi.diff === 0 ? `<span class="pill ok">✓ Balanced</span>` : `<span class="pill bad">Off by ${money(Math.abs(gi.diff))}</span>`}</h4><div class="table-scroll"><table><tbody>${rows}</tbody></table></div></div>`;
+  }).join("");
+  return `<details class="games-detail"><summary>Game by game (${G.length})</summary>${cards}</details>`;
+}
 function playerRow(p, rank) {
   const d = v => p.n ? v : "–";
-  return `<tr><td><div class="player-cell">${chip(p.id)}<a class="plink" href="#p-${p.id}">${esc(p.name)}</a>${medal(rank)}</div></td><td class="r num">${p.n}</td><td class="r money ${cls(p.total)}">${d(signed(p.total))}</td><td class="r money opt2 ${cls(p.avg)}">${d(signed(p.avg))}</td><td class="r num">${d(Math.round(p.winRate * 100) + "%")}</td><td class="r money opt">${d(money(p.avgIn))}</td><td class="r money opt">${d(Math.round(p.roi * 100) + "%")}</td><td class="r money opt pos">${p.best && p.best.net > 0 ? signed(p.best.net) : "–"}</td><td class="r money opt neg">${p.worst && p.worst.net < 0 ? signed(p.worst.net) : "–"}</td></tr>`;
+  return `<tr><td><div class="player-cell">${chip(p.id)}<a class="plink" href="#p-${p.id}">${esc(p.name)}</a>${medal(rank)}</div></td><td class="r num">${p.n}</td><td class="r money ${cls(p.total)}">${d(signed(p.total))}</td><td class="r money">${d(money(p.totalIn))}</td><td class="r money opt2 ${cls(p.avg)}">${d(signed(p.avg))}</td><td class="r num opt2">${d(Math.round(p.winRate * 100) + "%")}</td><td class="r money opt">${d(money(p.avgIn))}</td><td class="r money opt">${d(Math.round(p.roi * 100) + "%")}</td><td class="r money opt pos">${p.best && p.best.net > 0 ? signed(p.best.net) : "–"}</td><td class="r money opt neg">${p.worst && p.worst.net < 0 ? signed(p.worst.net) : "–"}</td></tr>`;
 }
 function playersHTML(C, all) {
   const add = `<div class="add-row w"><input type="text" id="new-player" placeholder="Name" aria-label="New player's name"><button class="btn primary" data-act="add-player">Add regular</button><button class="btn" data-act="add-guest">Add guest</button></div>`;
@@ -780,16 +1032,20 @@ function playersHTML(C, all) {
   const medals = Object.fromEntries(regs.filter(p => p.n > 0).slice(0, 3).map((p, i) => [p.id, i + 1]));
   if (!sorted.length) return intro;
   const bar = all.sessions.length ? filterBar(C) : "";
-  const thead = `<thead><tr><th>Player</th><th class="r">Nights</th><th class="r">Total</th><th class="r opt2">Avg / night</th><th class="r">Win rate</th><th class="r opt">Avg buy-in</th><th class="r opt">ROI</th><th class="r opt">Best</th><th class="r opt">Worst</th></tr></thead>`;
-  const table = (title, arr) => arr.length ? `<section class="panel" style="padding:0"><div class="panel-head" style="padding:16px 16px 0;margin:0"><h3>${title}</h3></div><div class="table-scroll"><table>${thead}<tbody>${arr.map(p => playerRow(p, medals[p.id])).join("")}</tbody></table></div></section>` : "";
+  const thead = `<thead><tr><th>Player</th><th class="r">Nights</th><th class="r">Total</th><th class="r th-wrap">Bought in</th><th class="r opt2">Avg / night</th><th class="r opt2">Win rate</th><th class="r opt">Avg buy-in</th><th class="r opt">ROI</th><th class="r opt">Best</th><th class="r opt">Worst</th></tr></thead>`;
+  const table = (title, arr) => arr.length ? `<section class="panel" style="padding:0"><div class="panel-head" style="padding:16px 16px 0;margin:0"><h3>${title}</h3></div><div class="table-scroll"><table class="ptable">${thead}<tbody>${arr.map(p => playerRow(p, medals[p.id])).join("")}</tbody></table></div></section>` : "";
   return intro + bar + table(`Regulars (${regs.length})`, regs) + table(`Guests (${guests.length})`, guests);
 }
 
 /* ---------- live game (bank tracker) ---------- */
+// Money a player took off the table mid-game while still playing.
+const partOf = r => round((r.partials || []).reduce((a, b) => a + num(b), 0));
+// Everything a player has been paid this game: partial cash-outs plus the final one.
+const paidOf = r => round(partOf(r) + (r.cashOut != null ? num(r.cashOut) : 0));
 function liveTotals() {
   const rows = Object.values(state.live);
   const tin = round(rows.reduce((a, r) => a + (r.buyIns || []).reduce((x, y) => x + num(y), 0), 0));
-  const tout = round(rows.reduce((a, r) => a + (r.cashOut != null ? num(r.cashOut) : 0), 0));
+  const tout = round(rows.reduce((a, r) => a + paidOf(r), 0));
   return { rows, tin, tout, bank: round(tin - tout), inPlay: rows.filter(r => r.cashOut == null) };
 }
 function liveHTML() {
@@ -797,12 +1053,15 @@ function liveHTML() {
   if (!m?.active) return `<section class="panel">
     <div class="panel-head"><h2>Start a live game</h2></div>
     <p class="sub" style="margin:0 0 14px;max-width:62ch">Log buy-ins and rebuys as they happen. The bank tracker keeps a running total of what the bank should be holding, checks it against a cash count, and walks you through cashing everyone out so the money adds up. Everyone with the link sees it live. When you're done, it saves as a session.</p>
-    <div class="fields"><label class="f">Date<input type="date" id="lv-date" value="${todayISO()}"></label><label class="f">Location / host<input type="text" id="lv-loc" placeholder="e.g. Mike's garage"></label><label class="f">Standard buy-in ($)<input type="number" id="lv-def" min="1" step="any" inputmode="decimal" value="50"></label></div>
+    <div class="fields"><label class="f">Date<input type="date" id="lv-date" value="${todayISO()}"></label><label class="f">Location / host<input type="text" id="lv-loc" placeholder="e.g. Mike's garage"></label><label class="f">Standard buy-in ($)<input type="number" id="lv-def" min="1" step="any" inputmode="decimal" value="10"></label></div>
     <div style="margin-top:14px"><button class="btn primary w" data-act="live-start">Start game</button></div></section>`;
-  const T = liveTotals(), def = num(m.defaultBuyIn) || 50;
+  const T = liveTotals(), def = num(m.defaultBuyIn) || 10;
+  const G = m.games || [], gameNo = G.length + 1;
+  const prevNet = {};
+  for (const g of G) for (const e of g.entries || []) prevNet[e.playerId] = round((prevNet[e.playerId] || 0) + num(e.cashOut) - num(e.buyIn));
   const allOut = T.rows.length > 0 && !T.inPlay.length;
   let status, tone = "";
-  if (!T.rows.length) status = "Add the first player below.";
+  if (!T.rows.length) status = G.length ? `Game ${gameNo} has no players yet. Add players to keep going, or save the night below.` : "Add the first player below.";
   else if (allOut) {
     tone = T.bank === 0 ? "ok" : "bad";
     status = T.bank === 0 ? "✓ Everyone is cashed out and the bank is empty. The math adds up."
@@ -812,44 +1071,125 @@ function liveHTML() {
   else if (T.inPlay.length === 1) status = `One player left. Their chips should be worth exactly <b>${money(T.bank)}</b>. If they count to something else, a buy-in or cash-out is off.`;
   else status = `${T.inPlay.length} players still at the table. Their chips should add up to <b>${money(T.bank)}</b>.`;
   const bank = `<section class="panel bank-panel">
-    <div class="bank-main"><span>Bank should hold</span><b class="money">${money(T.bank)}</b><small>${fmtDate(m.date)}${m.location ? " · " + esc(m.location) : ""} · standard buy-in ${money(def)}</small></div>
+    <div class="bank-main"><span>Bank should hold</span><b class="money">${money(T.bank)}</b><small>${G.length ? `Game ${gameNo} · ` : ""}${fmtDate(m.date)}${m.location ? " · " + esc(m.location) : ""} · standard buy-in ${money(def)}</small></div>
     <div class="bank-sub"><div><span>Bought in</span><b class="money">${money(T.tin)}</b></div><div><span>Paid out</span><b class="money">${money(T.tout)}</b></div><div><span>At the table</span><b class="num">${T.inPlay.length}</b></div></div>
     <div class="live-status ${tone}">${status}</div>
+    ${G.length ? `<div class="live-games">${G.map((g, i) => { const d = sessionInfo(g).diff; return `<div><b>Game ${i + 1} done</b><span>${(g.entries || []).length} players · ${money(sessionInfo(g).totalIn)} in</span>${d === 0 ? `<span class="pill ok">✓ Balanced</span>` : `<span class="pill bad">Off by ${money(Math.abs(d))}</span>`}</div>`; }).join("")}</div>` : ""}
     <div class="count-check"><label class="f" for="lv-count">Count the bank's cash to check it</label><div class="add-row"><input type="number" id="lv-count" min="0" step="any" inputmode="decimal" placeholder="Cash counted ($)"><span id="lv-count-res" class="count-res"></span></div></div>
   </section>`;
   const sorted = T.rows.slice().sort((a, b) => (a.cashOut != null) - (b.cashOut != null) || (a.addedAt || 0) - (b.addedAt || 0));
   const rows = sorted.map(r => {
     const pid = r.id, bi = (r.buyIns || []).map(num), tin = round(bi.reduce((a, b) => a + b, 0)), out = r.cashOut != null;
-    const net = out ? round(num(r.cashOut) - tin) : 0;
-    const buys = bi.length ? (bi.length > 1 ? bi.map(v => money(v)).join(" + ") + " = " : "") + `<b class="money">${money(tin)}</b> in` : "No buy-ins yet";
+    const pv = (r.partials || []).map(num), part = partOf(r);
+    const net = out ? round(paidOf(r) - tin) : 0;
+    const buys = (bi.length ? (bi.length > 1 ? bi.map(v => money(v)).join(" + ") + " = " : "") + `<b class="money">${money(tin)}</b> in` : "No buy-ins yet")
+      + (pv.length && !out ? ` · took off ${pv.length > 1 ? pv.map(v => money(v)).join(" + ") + " = " : ""}<b class="money">${money(part)}</b> <button class="linkbtn" data-act="live-unpart" data-pid="${pid}">undo</button>` : "");
     const actions = out
-      ? `<div class="lv-done"><span>Cashed out <b class="money">${money(num(r.cashOut))}</b></span><span class="money ${cls(net)}"><b>${signed(net)}</b></span><button class="btn small w" data-act="live-unout" data-pid="${pid}">Undo</button></div>`
+      ? `<div class="lv-done"><span>Cashed out <b class="money">${money(paidOf(r))}</b>${part ? ` <small class="sub">(${money(part)} earlier + ${money(num(r.cashOut))})</small>` : ""}</span><span class="money ${cls(net)}"><b>${signed(net)}</b></span><button class="btn small w" data-act="live-unout" data-pid="${pid}">Undo</button></div>`
       : `<div class="lv-actions w">
           <button class="btn small primary" data-act="live-buy" data-pid="${pid}" data-amt="${def}">+ ${money(def)}</button>
           <input type="number" id="lv-amt-${pid}" class="amt" min="0" step="any" inputmode="decimal" placeholder="Other $" aria-label="Other buy-in amount for ${esc(nameOf(pid))}">
           <button class="btn small" data-act="live-buy" data-pid="${pid}">Add</button>
           ${bi.length ? `<button class="btn small" data-act="live-undo" data-pid="${pid}">Undo last</button>` : `<button class="btn small danger" data-act="live-remove" data-pid="${pid}">Remove</button>`}
         </div>
-        <div class="lv-actions w"><input type="number" id="lv-out-${pid}" class="amt wide" min="0" step="any" inputmode="decimal" placeholder="${T.inPlay.length === 1 ? money(T.bank) : "Chip count $"}" aria-label="Cash-out amount for ${esc(nameOf(pid))}"><button class="btn small" data-act="live-out" data-pid="${pid}">Cash out</button></div>`;
-    return `<div class="lv-row ${out ? "out" : ""}"><div class="lv-who">${chip(pid)}<div style="min-width:0"><b>${esc(nameOf(pid))}</b>${isGuest(pid) ? ` <span class="pill guest">Guest</span>` : ""}<small>${buys}</small></div></div>${actions}</div>`;
+        <div class="lv-actions w"><input type="number" id="lv-out-${pid}" class="amt wide" min="0" step="any" inputmode="decimal" placeholder="${T.inPlay.length === 1 ? money(T.bank) : "Chip count $"}" aria-label="Cash-out amount for ${esc(nameOf(pid))}"><button class="btn small" data-act="live-out" data-pid="${pid}">Cash out</button><button class="btn small" data-act="live-part" data-pid="${pid}" title="Take this amount off the table and keep playing">Partial</button><button class="btn small" data-act="live-topoff-open" data-pid="${pid}">Top off</button></div>
+        ${state.topoff === pid ? `<div class="lv-topoff w" id="lv-topoff"><label>Chips now <input type="number" id="lv-tc-${pid}" min="0" step="any" inputmode="decimal" placeholder="$"></label><label>Top off to <input type="number" id="lv-tt-${pid}" min="0" step="any" inputmode="decimal" value="${def}"></label><span class="tr" id="lv-tr-${pid}"></span><button class="btn small primary" data-act="live-topoff-go" data-pid="${pid}">Add top-off</button><button class="btn small" data-act="live-topoff-cancel">Cancel</button></div>` : ""}`;
+    return `<div class="lv-row ${out ? "out" : ""}"><div class="lv-who">${chip(pid)}<div style="min-width:0"><b>${esc(nameOf(pid))}</b>${isGuest(pid) ? ` <span class="pill guest">Guest</span>` : ""}<small>${buys}${prevNet[pid] != null ? ` · earlier games <b class="money ${cls(prevNet[pid])}">${signed(prevNet[pid])}</b>` : ""}</small></div></div>${actions}</div>`;
   }).join("");
   const inGame = new Set(T.rows.map(r => r.id));
   const avail = playerOrder().filter(p => !inGame.has(p.id)).sort((a, b) => (a.guest - b.guest) || a.name.localeCompare(b.name));
   const opts = `<option value="">Choose player…</option>` + avail.map(p => `<option value="${p.id}">${esc(p.name)}${p.guest ? " (guest)" : ""}</option>`).join("") + `<option value="__new">+ New regular…</option><option value="__guest">+ New guest…</option>`;
   const add = `<div class="lv-add w"><select id="lv-pick" aria-label="Player">${opts}</select><input type="text" id="lv-name" placeholder="Name" aria-label="New player's name" hidden><input type="number" id="lv-first" class="amt" min="0" step="any" inputmode="decimal" placeholder="${money(def)}" aria-label="Buy-in"><button class="btn primary" data-act="live-add">Add to game</button></div>`;
-  const canSave = allOut && T.rows.length >= 2;
+  const nightPlayers = new Set([...T.rows.map(r => r.id), ...G.flatMap(g => (g.entries || []).map(e => e.playerId))]);
+  const canSave = (allOut || (!T.rows.length && G.length > 0)) && nightPlayers.size >= 2;
+  if (state.restarting && state.restarting !== gameNo) state.restarting = null;
+  const restart = !T.inPlay.length ? "" : state.restarting ? restartHTML(T, gameNo, def)
+    : `<section class="panel lv-finish w"><div><h3>Restarting the game?</h3><p class="sub" style="margin:4px 0 0">Count everyone's chips and reset stacks. It works out what the bank pays each player, or what they pay the bank, then starts game ${gameNo + 1}.</p></div>
+      <div class="add-row"><button class="btn" data-act="live-restart-open">End game ${gameNo} &amp; restart</button></div></section>`;
   return bank + `<section class="panel">
     <div class="panel-head"><h2>At the table</h2><span class="sub">Tap + ${money(def)} for each rebuy. Cash players out as they leave.</span></div>
     ${add}
     <div class="lv-list">${rows}</div>
   </section>
-  <section class="panel lv-finish w"><div><h3>Finish the night</h3><p class="sub" style="margin:4px 0 0">${canSave ? "Everyone is cashed out. Save it to the ledger." : "Cash everyone out first, then save it as a session."}</p></div>
+  ${restart}
+  <section class="panel lv-finish w"><div><h3>Finish the night</h3><p class="sub" style="margin:4px 0 0">${canSave ? `Everyone is cashed out. Save ${G.length ? `all ${G.length + (T.rows.length ? 1 : 0)} games` : "it"} to the ledger as one session.` : "Cash everyone out first, then save it as a session."}</p></div>
     <div class="add-row"><button class="btn" data-act="live-discard">Discard game</button><button class="btn primary" data-act="live-save" ${canSave ? "" : "disabled"}>Save as session</button></div></section>`;
+}
+function restartHTML(T, gameNo, def) {
+  const rows = T.inPlay.slice().sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).map(r => {
+    const tin = round((r.buyIns || []).reduce((a, b) => a + num(b), 0));
+    return `<div class="rs-row"><div class="lv-who">${chip(r.id)}<div style="min-width:0"><b>${esc(nameOf(r.id))}</b><small>${money(tin)} in this game${partOf(r) ? ` · took off ${money(partOf(r))}` : ""}</small></div></div>
+      <input type="number" id="lv-rc-${r.id}" min="0" step="any" inputmode="decimal" placeholder="Chips $" aria-label="Chip count for ${esc(nameOf(r.id))}">
+      <label class="rs-keep"><input type="checkbox" id="lv-rk-${r.id}" checked> Plays on</label>
+      <div class="rs-res" id="lv-rr-${r.id}"></div></div>`;
+  }).join("");
+  return `<section class="panel w" id="restart">
+    <div class="panel-head"><h2>End game ${gameNo}, start game ${gameNo + 1}</h2></div>
+    <p class="sub" style="margin:0 0 12px;max-width:62ch">Enter each player's chip count. Everyone who plays on starts the next game with the same stack: the bank pays out anything above it and collects anything below it. Untick anyone who's leaving to cash them out in full.</p>
+    <label class="f" style="max-width:220px">Starting stack for game ${gameNo + 1} ($)<input type="number" id="lv-stack" min="0" step="any" inputmode="decimal" value="${def}"></label>
+    <div class="rs-list">${rows}</div>
+    <div class="rs-sum" id="lv-rs-sum"></div>
+    <div class="add-row"><button class="btn" data-act="live-restart-cancel">Cancel</button><button class="btn primary" data-act="live-restart-go">Settle up &amp; start game ${gameNo + 1}</button></div>
+  </section>`;
+}
+function restartCalc() {
+  const T = liveTotals(), stack = round(num($("#lv-stack")?.value));
+  const ps = T.inPlay.map(r => ({ r, pid: r.id, v: $("#lv-rc-" + r.id)?.value ?? "", keep: !!$("#lv-rk-" + r.id)?.checked }));
+  const blanks = ps.filter(p => p.v === "");
+  const known = round(ps.filter(p => p.v !== "").reduce((a, p) => a + num(p.v), 0));
+  for (const p of ps) {
+    p.auto = p.v === "" && blanks.length === 1;
+    p.chips = p.v !== "" ? round(num(p.v)) : p.auto ? Math.max(0, round(T.bank - known)) : null;
+  }
+  const missing = ps.filter(p => p.chips == null).length;
+  const counted = round(ps.reduce((a, p) => a + (p.chips || 0), 0));
+  let payOut = 0, payIn = 0;
+  for (const p of ps) {
+    if (p.chips == null) continue;
+    if (!p.keep) payOut += p.chips;
+    else { const d = p.chips - stack; if (d > 0) payOut += d; else payIn -= d; }
+  }
+  return { T, stack, ps, missing, counted, payOut: round(payOut), payIn: round(payIn), keepers: ps.filter(p => p.keep).length };
+}
+function updateRestart() {
+  if (!$("#restart")) return;
+  const R = restartCalc();
+  for (const p of R.ps) {
+    const inp = $("#lv-rc-" + p.pid), res = $("#lv-rr-" + p.pid); if (!res) continue;
+    inp.placeholder = p.auto ? `${money(p.chips)} (what's left)` : "Chips $";
+    if (p.chips == null) { res.className = "rs-res"; res.innerHTML = `<span class="sub">Enter chips</span>`; continue; }
+    const d = round(p.chips - R.stack);
+    if (!p.keep) { res.className = "rs-res get"; res.innerHTML = `Leaving · bank pays <b class="money">${money(p.chips)}</b>`; }
+    else if (d > 0) { res.className = "rs-res get"; res.innerHTML = `Bank pays <b class="money">${money(d)}</b>, keeps ${money(R.stack)} in chips`; }
+    else if (d < 0) { res.className = "rs-res pay"; res.innerHTML = p.chips === 0 ? `Busted · pays bank <b class="money">${money(-d)}</b> for a new stack` : `Pays bank <b class="money">${money(-d)}</b> to top up to ${money(R.stack)}`; }
+    else { res.className = "rs-res"; res.innerHTML = "Even · no cash changes hands"; }
+  }
+  const off = round(R.counted - R.T.bank);
+  const check = R.missing ? `<small>${R.missing} chip count${R.missing === 1 ? "" : "s"} to go</small>` : off === 0 ? `<small class="pos">✓ Matches the bank</small>` : `<small class="neg">${off > 0 ? money(off) + " more" : money(-off) + " less"} than the ${money(R.T.bank)} the bank should hold</small>`;
+  $("#lv-rs-sum").innerHTML = `<div><span>Chips counted</span><b>${money(R.counted)}</b>${check}</div>
+    <div><span>Bank pays out</span><b>${money(R.payOut)}</b>to players who are up or leaving</div>
+    <div><span>Bank collects</span><b>${money(R.payIn)}</b>from players topping up</div>
+    <div><span>Next game starts with</span><b>${money(R.keepers * R.stack)}</b>${R.keepers} player${R.keepers === 1 ? "" : "s"} × ${money(R.stack)}</div>`;
+}
+function topoffCalc(pid) {
+  const c = $("#lv-tc-" + pid), t = $("#lv-tt-" + pid);
+  if (!c || !t) return null;
+  return { has: c.value !== "", chips: round(num(c.value)), to: round(num(t.value)), owe: round(num(t.value) - num(c.value)) };
+}
+function updateTopoff() {
+  const pid = state.topoff, r = pid && topoffCalc(pid), el = pid && $("#lv-tr-" + pid);
+  if (!r || !el) return;
+  el.className = "tr";
+  if (!r.has) el.textContent = `Count ${nameOf(pid)}'s chips first.`;
+  else if (r.owe > 0) { el.className = "tr neg"; el.innerHTML = `${esc(nameOf(pid))} pays the bank <b class="money">${money(r.owe)}</b> to get back to ${money(r.to)}`; }
+  else el.textContent = `Already at ${money(r.chips)}, at or above ${money(r.to)}. Nothing to pay.`;
 }
 function afterLiveRender() {
   const pick = $("#lv-pick"), name = $("#lv-name");
   if (pick && name) name.hidden = !(pick.value === "__new" || pick.value === "__guest");
   updateCountCheck();
+  updateRestart();
+  updateTopoff();
 }
 function updateCountCheck() {
   const inp = $("#lv-count"), res = $("#lv-count-res"); if (!inp || !res) return;
@@ -871,11 +1211,11 @@ function arm(t, label, ms = 4000) {
   return false;
 }
 async function liveAction(act, t, pid) {
-  const db = state.db, m = state.liveMeta, def = num(m?.defaultBuyIn) || 50;
+  const db = state.db, m = state.liveMeta, def = num(m?.defaultBuyIn) || 10;
   try {
     if (act === "live-start") {
       const date = $("#lv-date").value || todayISO();
-      await db.doc("meta/live").set({ active: true, date, location: $("#lv-loc").value.trim(), defaultBuyIn: num($("#lv-def").value) || 50, startedAt: Date.now() });
+      await db.doc("meta/live").set({ active: true, date, location: $("#lv-loc").value.trim(), defaultBuyIn: num($("#lv-def").value) || 10, startedAt: Date.now() });
     }
     else if (act === "live-add") {
       const pick = $("#lv-pick").value, nm = $("#lv-name").value.trim(), fv = $("#lv-first").value;
@@ -917,21 +1257,71 @@ async function liveAction(act, t, pid) {
       if (amt < 0) return toast("Cash-out can't be negative");
       if (amt > T.bank + 0.001) return toast(`The bank only holds ${money(T.bank)}. Recount the chips, or log a missing buy-in first.`);
       await liveRef(pid).update({ cashOut: round(amt) });
-      const tin = (state.live[pid].buyIns || []).reduce((a, b) => a + num(b), 0);
-      toast(`Pay ${nameOf(pid)} ${money(amt)} (${signed(amt - tin)})`);
+      const r = state.live[pid], tin = (r.buyIns || []).reduce((a, b) => a + num(b), 0);
+      toast(`Pay ${nameOf(pid)} ${money(amt)} (${signed(amt + partOf(r) - tin)} for the game)`);
+    }
+    else if (act === "live-part") {
+      const T = liveTotals(), inp = $("#lv-out-" + pid), amt = num(inp.value);
+      if (!(amt > 0)) { inp.focus(); return toast("Enter how much they're taking off the table"); }
+      if (amt > T.bank + 0.001) return toast(`The bank only holds ${money(T.bank)}.`);
+      const r = state.live[pid];
+      await liveRef(pid).update({ partials: [...(r.partials || []), round(amt)] });
+      inp.value = "";
+      toast(`Pay ${nameOf(pid)} ${money(amt)}. They keep playing`);
+    }
+    else if (act === "live-unpart") {
+      const r = state.live[pid];
+      await liveRef(pid).update({ partials: (r.partials || []).slice(0, -1) });
     }
     else if (act === "live-unout") await liveRef(pid).update({ cashOut: null });
+    else if (act === "live-topoff-open") { state.topoff = pid; render(); $("#lv-tc-" + pid)?.focus(); }
+    else if (act === "live-topoff-cancel") { state.topoff = null; render(); }
+    else if (act === "live-topoff-go") {
+      const r = topoffCalc(pid);
+      if (!r?.has) { $("#lv-tc-" + pid)?.focus(); return toast("Enter their chip count"); }
+      if (!(r.owe > 0)) return toast("Nothing to pay. They're already at the top-off amount.");
+      const cur = state.live[pid];
+      await liveRef(pid).update({ buyIns: [...(cur.buyIns || []), r.owe] });
+      state.topoff = null;
+      toast(`${nameOf(pid)} topped off +${money(r.owe)}`);
+    }
+    else if (act === "live-restart-open") { state.restarting = (m.games || []).length + 1; render(); $("#restart")?.scrollIntoView({ block: "start" }); }
+    else if (act === "live-restart-cancel") { state.restarting = null; render(); }
+    else if (act === "live-restart-go") {
+      const R = restartCalc();
+      if (R.missing) return toast("Enter every player's chip count");
+      if (R.keepers && !(R.stack > 0)) { $("#lv-stack").focus(); return toast("Set the starting stack"); }
+      const off = round(R.counted - R.T.bank);
+      if (off !== 0 && !arm(t, `Chips off by ${money(Math.abs(off))}. Tap again to restart anyway`, 6000)) return;
+      t.disabled = true;
+      const chipsOf = Object.fromEntries(R.ps.map(p => [p.pid, p]));
+      const entries = R.T.rows.slice().sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).map(r => ({ playerId: r.id, buyIn: round((r.buyIns || []).reduce((a, b) => a + num(b), 0)), ...buysField(r.buyIns || []), cashOut: round(partOf(r) + (r.cashOut != null ? num(r.cashOut) : chipsOf[r.id].chips)) }));
+      const next = (m.games || []).length + 2;
+      await db.doc("meta/live").update({ games: [...(m.games || []), { entries, endedAt: Date.now() }], defaultBuyIn: R.stack > 0 ? R.stack : def });
+      for (const r of R.T.rows) {
+        const p = chipsOf[r.id];
+        if (p && p.keep) await liveRef(r.id).set({ buyIns: [R.stack], cashOut: null, addedAt: r.addedAt || Date.now() });
+        else await liveRef(r.id).delete();
+      }
+      state.restarting = null;
+      toast(`Game ${next - 1} settled. Game ${next} is on`);
+    }
     else if (act === "live-discard") {
       if (!arm(t, "Tap again to discard")) return;
       await clearLive(); toast("Game discarded");
     }
     else if (act === "live-save") {
       const T = liveTotals();
-      if (T.bank !== 0 && !arm(t, `Off by ${money(Math.abs(T.bank))}. Save anyway?`, 6000)) return;
+      const cur = T.rows.slice().sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).map(r => ({ playerId: r.id, buyIn: round((r.buyIns || []).reduce((a, b) => a + num(b), 0)), ...buysField(r.buyIns || []), cashOut: paidOf(r) }));
+      const games = [...(m.games || []).map(g => g.entries || []), ...(cur.length ? [cur] : [])];
+      const entries = mergeEntries(games.flat());
+      const off = round(entries.reduce((a, e) => a + e.cashOut - e.buyIn, 0));
+      if (off !== 0 && !arm(t, `Off by ${money(Math.abs(off))}. Save anyway?`, 6000)) return;
       t.disabled = true;
       const ref = db.collection("sessions").doc();
-      const entries = T.rows.sort((a, b) => (a.addedAt || 0) - (b.addedAt || 0)).map(r => ({ playerId: r.id, buyIn: round((r.buyIns || []).reduce((a, b) => a + num(b), 0)), cashOut: round(num(r.cashOut)) }));
-      await ref.set({ date: m.date || todayISO(), location: m.location || "", notes: "", entries, createdAt: Date.now(), updatedAt: Date.now() });
+      const doc = { date: m.date || todayISO(), location: m.location || "", notes: "", entries, createdAt: Date.now(), updatedAt: Date.now() };
+      if (games.length > 1) doc.games = games.map(e => ({ entries: e }));
+      await ref.set(doc);
       await clearLive();
       state.open?.add(ref.id);
       location.hash = "sessions";
@@ -970,10 +1360,10 @@ function profileHTML(C, all) {
       <div class="actions w">${editing ? "" : `<button class="btn" data-act="profile-edit" data-pid="${pid}">Edit profile</button>`}</div>
     </div>
     ${pl.bio && !editing ? `<p class="bio">${esc(pl.bio)}</p>` : ""}${edit}
-  </section>`;
+  </section>${(() => { const T = seasonTitles(pid); if (!T.won.length && !T.last.length) return ""; return `<section class="panel"><div class="panel-head" style="margin-bottom:10px"><h3>Season trophies</h3></div><div class="held">${T.won.map(h => `<span class="pill ok">🏆 Season ${h.no} champion · ${h.se.label}</span>`).join("")}${T.last.map(h => `<span class="pill bad">🥄 Season ${h.no} last place · ${h.se.label}</span>`).join("")}</div></section>`; })()}`;
   if (!ever.n) return back + head + emptyHTML("No games yet", `${esc(pl.name)} hasn't played a logged session. Add them to a session and their stats show up here.`);
   const bar = filterBar(C);
-  if (!st.n) return back + head + bar + `<div class="panel empty"><strong>Sat this one out</strong><span>No games for ${esc(pl.name)} ${RANGES[state.range].toLowerCase()}. Try a longer range.</span></div>`;
+  if (!st.n) return back + head + bar + `<div class="panel empty"><strong>Sat this one out</strong><span>No games for ${esc(pl.name)} ${pastSeason() ? "in " : ""}${rangeLabelLc()}. Try a longer range.</span></div>`;
   const regs = C.list.filter(p => p.n > 0 && !p.guest).sort((a, b) => b.total - a.total);
   const place = regs.findIndex(p => p.id === pid);
   const tile = (label, val, sub = "", c = "") => `<div class="tile"><span>${label}</span><b class="${c}">${val}</b>${sub ? `<small>${sub}</small>` : ""}</div>`;
@@ -1006,18 +1396,18 @@ function profileHTML(C, all) {
     tile("Share of pot", share + "%", `of ${money(C.flow.pot)} bought in by everyone`),
     tile("ROI", Math.round(st.roi * 100) + "%", "Profit ÷ total buy-ins", cls(st.roi)),
   ].join("");
-  const moneyPanel = `<section class="panel"><div class="panel-head"><h2>Money</h2><span class="sub">${RANGES[state.range]}</span></div><div class="tiles">${moneyTiles}</div></section>`;
-  const held = pl.guest ? [] : awards(C.list).filter(a => a.p.id === pid);
+  const moneyPanel = `<section class="panel"><div class="panel-head"><h2>Money</h2><span class="sub">${rangeLabel()}</span></div><div class="tiles">${moneyTiles}</div></section>`;
+  const held = pl.guest ? [] : awards(C.list).filter(a => a.ps.some(p => p.id === pid));
   const history = st.results.slice().reverse().map(r => {
     const s = C.sessions[r.i], es = s.entries || [];
     const finish = 1 + es.filter(e => num(e.cashOut) - num(e.buyIn) > r.net).length;
     const e = es.find(x => x.playerId === pid);
-    return `<tr><td>${fmtDate(s.date)}</td><td class="opt">${esc(s.location || "")}</td><td class="r money opt2">${money(num(e.buyIn))}</td><td class="r money opt2">${money(num(e.cashOut))}</td><td class="r money ${cls(r.net)}">${signed(r.net)}</td><td class="r">${ordinal(finish)} <span class="rank-of">of ${es.length}</span></td></tr>`;
+    return `<tr><td>${fmtDate(s.date)}</td><td class="opt">${esc(s.location || "")}</td><td class="r money opt2">${buyCell(e)}</td><td class="r money opt2">${money(num(e.cashOut))}</td><td class="r money ${cls(r.net)}">${signed(r.net)}</td><td class="r">${ordinal(finish)} <span class="rank-of">of ${es.length}</span></td></tr>`;
   }).join("");
   return back + head + bar + `<div class="tiles">${tiles}</div>
   ${moneyPanel}
   ${held.length ? `<section class="panel"><div class="panel-head" style="margin-bottom:10px"><h3>Holding the title</h3></div><div class="held">${held.map(a => `<span class="pill ok" title="${esc(a.what)}">${a.label} · ${esc(a.stat)}</span>`).join("")}</div></section>` : ""}
-  <section class="panel"><div class="panel-head"><h2>Bankroll</h2><span class="sub">Running profit, ${RANGES[state.range].toLowerCase()}</span></div><div class="chart-box" id="pchart"></div></section>
+  <section class="panel"><div class="panel-head"><h2>Bankroll</h2><span class="sub">Running profit, ${rangeLabelLc()}</span></div><div class="chart-box" id="pchart"></div></section>
   <section class="panel" style="padding:0"><div class="panel-head" style="padding:16px 16px 0;margin:0"><h2>Game log</h2></div><div class="table-scroll"><table>
     <thead><tr><th>Date</th><th class="opt">Where</th><th class="r opt2">Buy-in</th><th class="r opt2">Cash-out</th><th class="r">Net</th><th class="r">Finish</th></tr></thead><tbody>${history}</tbody></table></div></section>`;
 }
@@ -1184,18 +1574,41 @@ function playerOptions(sel) {
 function rowHTML(e = {}) {
   return `<div class="row" data-row>
     <div class="pick"><select data-f="pid" aria-label="Player">${playerOptions(e.playerId)}</select><input type="text" data-f="newname" placeholder="Name" aria-label="New player's name" hidden></div>
-    <input type="number" data-f="in" min="0" step="any" inputmode="decimal" placeholder="Buy-in" aria-label="Buy-in" value="${e.buyIn ?? ""}">
+    <input type="text" data-f="in" autocomplete="off" placeholder="10+10+30" aria-label="Buy-ins, separated by +" value="${(e.buys || []).length > 1 ? e.buys.join("+") : e.buyIn ?? ""}">
     <input type="number" data-f="out" min="0" step="any" inputmode="decimal" placeholder="Cash-out" aria-label="Cash-out" value="${e.cashOut ?? ""}">
     <span class="net">–</span>
     <button type="button" class="x" data-act="rm-row" aria-label="Remove player">×</button>
   </div>`;
 }
 const isNew = pid => pid === "__new" || pid === "__guest";
-function readRows() {
-  return [...$("#rows").querySelectorAll("[data-row]")].map(r => ({
-    el: r, pid: $("[data-f=pid]", r).value, newName: $("[data-f=newname]", r).value.trim(),
-    buyIn: $("[data-f=in]", r).value, cashOut: $("[data-f=out]", r).value,
-  }));
+let activeGame = 0;
+const gameBlocks = () => [...$("#rows").querySelectorAll(".game-block")];
+const activeBlock = () => gameBlocks()[activeGame] || gameBlocks()[0];
+const ROW_HEAD = `<div class="row row-head"><span>Player</span><span>Buy-ins ($)</span><span>Cash-out ($)</span><span style="text-align:right">Net</span><span></span></div>`;
+function addGameBlock(entries) { $("#rows").insertAdjacentHTML("beforeend", `<div class="game-block">${ROW_HEAD}${entries.map(rowHTML).join("")}</div>`); }
+function renderGamesBar() {
+  const blocks = gameBlocks(), n = blocks.length;
+  if (activeGame >= n) activeGame = n - 1;
+  blocks.forEach((b, i) => b.hidden = i !== activeGame);
+  $("#games-bar").innerHTML = (n > 1 ? `<div class="seg small" role="group" aria-label="Games this night">${blocks.map((_, i) => `<button type="button" data-act="game-tab" data-g="${i}" aria-pressed="${i === activeGame}">Game ${i + 1}</button>`).join("")}</div>` : "")
+    + `<button type="button" class="btn small" data-act="game-add">+ Add game</button>`
+    + (n > 1 ? `<button type="button" class="btn small danger" data-act="game-rm">Remove game ${activeGame + 1}</button>` : `<span class="sub">Restarted the game during the night? Add a second game so each one balances on its own.</span>`);
+}
+// Buy-in box takes one amount or several joined with + (e.g. 10+10+30).
+function parseBuys(raw) {
+  const parts = raw.replace(/\$/g, "").split(/[+,]/).map(x => x.trim()).filter(Boolean);
+  const buys = parts.map(Number);
+  return { buys, bad: buys.some(n => !Number.isFinite(n) || n < 0) };
+}
+function readRows(block = activeBlock()) {
+  return [...block.querySelectorAll("[data-row]")].map(r => {
+    const raw = $("[data-f=in]", r).value.trim(), P = parseBuys(raw);
+    return {
+      el: r, pid: $("[data-f=pid]", r).value, newName: $("[data-f=newname]", r).value.trim(),
+      buyIn: raw === "" ? "" : String(round(P.buys.reduce((a, b) => a + (Number.isFinite(b) ? b : 0), 0))), buys: P.buys, badIn: P.bad,
+      cashOut: $("[data-f=out]", r).value,
+    };
+  });
 }
 function rowLabel(r) { return isNew(r.pid) ? r.newName : r.pid ? nameOf(r.pid) : ""; }
 let saveAnyway = false;
@@ -1218,12 +1631,19 @@ function refreshForm() {
   const avail = playerOrder().filter(p => !p.guest && !used.has(p.id));
   $("#quick").innerHTML = avail.length ? `<span class="sub">Quick add:</span>` + avail.map(p => `<button type="button" data-act="quick" data-pid="${p.id}">+ ${esc(p.name)}</button>`).join("") : "";
   const diff = round(tout - tin), any = rows.length && (tin || tout);
+  const blocks = gameBlocks(), multi = blocks.length > 1;
+  let night = "";
+  if (multi) {
+    const all = blocks.flatMap(b => readRows(b));
+    const ni = round(all.reduce((a, r) => a + num(r.buyIn), 0)), no = round(all.reduce((a, r) => a + num(r.cashOut), 0));
+    night = `<span style="flex-basis:100%;font-size:13px">Whole night (${blocks.length} games): in <b class="money">${money(ni)}</b> · out <b class="money">${money(no)}</b>${round(no - ni) === 0 ? " · ✓ match" : ` · off by ${money(Math.abs(no - ni))}`}</span>`;
+  }
   const t = $("#tally");
   t.className = "tally" + (any ? (diff === 0 ? " ok" : " bad") : "");
-  t.innerHTML = `<span>Money in <b class="money">${money(tin)}</b></span><span>Money out <b class="money">${money(tout)}</b></span>` +
-    (any ? (diff === 0 ? `<span class="pos"><b>✓ In and out match</b></span>` : `<span class="neg"><b>Off by ${money(Math.abs(diff))}</b>: ${diff > 0 ? "more cashed out than bought in" : "more bought in than cashed out"}</span>`) : "");
+  t.innerHTML = (multi ? `<span><b>Game ${activeGame + 1}</b></span>` : "") + `<span>Money in <b class="money">${money(tin)}</b></span><span>Money out <b class="money">${money(tout)}</b></span>` +
+    (any ? (diff === 0 ? `<span class="pos"><b>✓ In and out match</b></span>` : `<span class="neg"><b>Off by ${money(Math.abs(diff))}</b>: ${diff > 0 ? "more cashed out than bought in" : "more bought in than cashed out"}</span>`) : "") + night;
 }
-function addRow(e) { $("#rows").insertAdjacentHTML("beforeend", rowHTML(e)); refreshForm(); }
+function addRow(e) { activeBlock().insertAdjacentHTML("beforeend", rowHTML(e)); refreshForm(); }
 function openForm(sid) {
   const s = sid ? state.sessions.find(x => x.id === sid) : null;
   draftId = s ? s.id : null;
@@ -1233,9 +1653,10 @@ function openForm(sid) {
   $("#f-notes").value = s?.notes || "";
   $("#f-err").hidden = true;
   $("#f-delete").hidden = !s; $("#f-delete").classList.remove("armed"); $("#f-delete").textContent = "Delete session";
-  $("#rows").innerHTML = `<div class="row row-head"><span>Player</span><span>Buy-in ($)</span><span>Cash-out ($)</span><span style="text-align:right">Net</span><span></span></div>`;
-  if (s) (s.entries || []).forEach(e => $("#rows").insertAdjacentHTML("beforeend", rowHTML(e)));
-  else { $("#rows").insertAdjacentHTML("beforeend", rowHTML()); $("#rows").insertAdjacentHTML("beforeend", rowHTML()); }
+  $("#rows").innerHTML = ""; activeGame = 0;
+  if (s && gamesOf(s)) gamesOf(s).forEach(g => addGameBlock(g.entries || []));
+  else addGameBlock(s ? (s.entries || []) : [{}, {}]);
+  renderGamesBar();
   refreshForm();
   dlg.showModal();
 }
@@ -1244,40 +1665,53 @@ function formError(msg) { const e = $("#f-err"); e.textContent = msg; e.hidden =
 async function saveForm(ev) {
   ev.preventDefault();
   const db = state.db; if (!db) return;
-  const rows = readRows().filter(r => r.pid || r.buyIn !== "" || r.cashOut !== "");
+  const games = gameBlocks().map(b => readRows(b).filter(r => r.pid || r.buyIn !== "" || r.cashOut !== ""));
+  const multi = games.length > 1, tag = i => multi ? `Game ${i + 1}: ` : "";
   const date = $("#f-date").value;
   if (!date) return formError("Pick the date of the game.");
-  if (rows.length < 2) return formError("Add at least two players.");
-  for (const r of rows) {
-    if (!r.pid || (isNew(r.pid) && !r.newName)) return formError("Every row needs a player. Choose one or type a new name.");
-    if (r.buyIn === "" || r.cashOut === "") return formError(`Enter both buy-in and cash-out for ${rowLabel(r)} (use 0 if they busted).`);
-    if (num(r.buyIn) < 0 || num(r.cashOut) < 0) return formError("Amounts can't be negative.");
-  }
   const findByName = n => Object.values(state.players).find(p => p.name.toLowerCase() === n.toLowerCase());
-  const keys = rows.map(r => isNew(r.pid) ? (findByName(r.newName)?.id || "new:" + r.newName.toLowerCase()) : r.pid);
-  if (new Set(keys).size !== keys.length) return formError("The same player is listed twice. Combine their buy-ins into one row.");
-  const diff = round(rows.reduce((a, r) => a + num(r.cashOut) - num(r.buyIn), 0));
-  if (diff !== 0 && !saveAnyway) {
+  for (const [i, rows] of games.entries()) {
+    if (rows.length < 2) return formError(tag(i) + "Add at least two players" + (multi ? ", or remove this game." : "."));
+    for (const r of rows) {
+      if (!r.pid || (isNew(r.pid) && !r.newName)) return formError(tag(i) + "Every row needs a player. Choose one or type a new name.");
+      if (r.buyIn === "" || r.cashOut === "") return formError(tag(i) + `Enter both buy-in and cash-out for ${rowLabel(r)} (use 0 if they busted).`);
+      if (r.badIn) return formError(tag(i) + `Check ${rowLabel(r)}'s buy-ins. Use numbers joined with +, like 10+10+30.`);
+      if (num(r.buyIn) < 0 || num(r.cashOut) < 0) return formError(tag(i) + "Amounts can't be negative.");
+    }
+    const keys = rows.map(r => isNew(r.pid) ? (findByName(r.newName)?.id || "new:" + r.newName.toLowerCase()) : r.pid);
+    if (new Set(keys).size !== keys.length) return formError(tag(i) + "The same player is listed twice. Put all their buy-ins in one row, like 10+10+30.");
+  }
+  const offs = games.map((rows, i) => ({ i, d: round(rows.reduce((a, r) => a + num(r.cashOut) - num(r.buyIn), 0)) })).filter(x => x.d !== 0);
+  if (offs.length && !saveAnyway) {
     saveAnyway = true;
-    return formError(`Money in and money out are off by ${money(Math.abs(diff))}. Fix the counts, or click Save again to save it anyway.`);
+    return formError(offs.map(x => `${multi ? `Game ${x.i + 1}` : "Money in and money out"} ${multi ? "is" : "are"} off by ${money(Math.abs(x.d))}.`).join(" ") + " Fix the counts, or click Save again to save it anyway.");
   }
   const btn = $("#f-save"); btn.disabled = true; btn.textContent = "Saving…";
   try {
-    const idFor = [];
-    for (const r of rows) {
-      if (!isNew(r.pid)) { idFor.push(r.pid); continue; }
-      const existing = findByName(r.newName);
-      if (existing) { idFor.push(existing.id); continue; }
+    const made = {};
+    const idOf = async r => {
+      if (!isNew(r.pid)) return r.pid;
+      const key = r.newName.toLowerCase();
+      const existing = findByName(r.newName) || (made[key] && state.players[made[key]]);
+      if (existing) return existing.id;
       const ref = db.collection("players").doc();
       const doc = { name: r.newName, guest: r.pid === "__guest", createdAt: Date.now() };
       await ref.set(doc);
-      state.players[ref.id] = { id: ref.id, ...doc };
-      idFor.push(ref.id);
+      state.players[ref.id] = { id: ref.id, ...doc }; made[key] = ref.id;
+      return ref.id;
+    };
+    const gameEntries = [];
+    for (const rows of games) {
+      const list = [];
+      for (const r of rows) list.push({ playerId: await idOf(r), buyIn: round(num(r.buyIn)), ...buysField(r.buys), cashOut: round(num(r.cashOut)) });
+      gameEntries.push(list);
     }
-    const entries = rows.map((r, i) => ({ playerId: idFor[i], buyIn: round(num(r.buyIn)), cashOut: round(num(r.cashOut)) }));
+    const entries = multi ? mergeEntries(gameEntries.flat()) : gameEntries[0];
     const prev = draftId ? state.sessions.find(s => s.id === draftId) : null;
     const ref = draftId ? db.doc("sessions/" + draftId) : db.collection("sessions").doc();
-    await ref.set({ date, location: $("#f-loc").value.trim(), notes: $("#f-notes").value.trim(), entries, createdAt: prev?.createdAt || Date.now(), updatedAt: Date.now() });
+    const doc = { date, location: $("#f-loc").value.trim(), notes: $("#f-notes").value.trim(), entries, createdAt: prev?.createdAt || Date.now(), updatedAt: Date.now() };
+    if (multi) doc.games = gameEntries.map(e => ({ entries: e }));
+    await ref.set(doc);
     state.open?.add(ref.id);
     dlg.close();
     toast(draftId ? "Session updated" : "Session logged");
@@ -1305,6 +1739,13 @@ document.addEventListener("click", async ev => {
     document.querySelectorAll("details.session").forEach(d => d.open = open);
     state.open = new Set(open ? state.sessions.map(x => x.id) : []);
   }
+  else if (act === "stakes-edit") { state.editingStakes = true; render(); $("#st-top")?.focus(); }
+  else if (act === "stakes-cancel") { state.editingStakes = false; render(); }
+  else if (act === "stakes-save") {
+    const id = seasonOf(todayISO()).id;
+    const stakes = { ...(state.seasonsMeta?.stakes || {}), [id]: { top: $("#st-top").value.trim(), bottom: $("#st-bottom").value.trim() } };
+    try { await state.db.doc("meta/seasons").set({ ...(state.seasonsMeta || {}), stakes }); state.editingStakes = false; render(); toast("Stakes set"); } catch (e) { writeFailed(e); }
+  }
   else if (act === "profile-edit") { state.editingProfile = pid; render(); $("#pf-nick")?.focus(); }
   else if (act === "profile-cancel") { state.editingProfile = null; render(); }
   else if (act === "profile-save") {
@@ -1316,8 +1757,10 @@ document.addEventListener("click", async ev => {
   }
   else if (act === "range") {
     state.range = t.dataset.range;
+    state.seasonPick = t.dataset.season || null;
     try { localStorage.setItem("ledger-range", state.range); } catch {}
     render();
+    if (t.dataset.season) $(".filter-bar")?.scrollIntoView({ block: "start", behavior: "smooth" });
   }
   else if (act === "series" || act === "series-top" || act === "series-all" || act === "series-none") {
     const series = chartSeries(compute());
@@ -1333,6 +1776,16 @@ document.addEventListener("click", async ev => {
     drawChart(compute());
   }
   else if (act === "rm-row") { t.closest("[data-row]").remove(); refreshForm(); }
+  else if (act === "game-tab") { activeGame = +t.dataset.g; renderGamesBar(); refreshForm(); }
+  else if (act === "game-add") {
+    const prevPlayers = readRows(gameBlocks()[gameBlocks().length - 1]).filter(r => r.pid && !isNew(r.pid)).map(r => ({ playerId: r.pid }));
+    addGameBlock(prevPlayers.length ? prevPlayers : [{}, {}]);
+    activeGame = gameBlocks().length - 1; renderGamesBar(); refreshForm();
+  }
+  else if (act === "game-rm") {
+    if (!arm(t, `Tap again to remove game ${activeGame + 1}`)) return;
+    activeBlock().remove(); activeGame = Math.max(0, activeGame - 1); renderGamesBar(); refreshForm();
+  }
   else if (act === "quick") addRow({ playerId: pid });
   else if (act === "add-player" || act === "add-guest") {
     const inp = $("#new-player"), name = inp.value.trim(); if (!name) return inp.focus();
@@ -1347,8 +1800,16 @@ document.addEventListener("click", async ev => {
 });
 
 document.addEventListener("pointerover", ev => { const b = ev.target.closest?.("#legend [data-act=series]"); if (b) highlightSeries(b.getAttribute("aria-pressed") === "true" ? b.dataset.pid : null); });
+document.addEventListener("pointerover", ev => {
+  const el = ev.target.closest?.(".pot-pie [data-slice]"); if (!el) return;
+  const svg = el.closest(".pot-pie").querySelector("svg"), k = el.dataset.slice;
+  svg.classList.add("hl"); svg.querySelectorAll("path").forEach(p => p.classList.toggle("on", p.dataset.slice === k));
+});
+document.addEventListener("pointerout", ev => { const el = ev.target.closest?.(".pot-pie [data-slice]"); if (el) el.closest(".pot-pie").querySelector("svg").classList.remove("hl"); });
 document.addEventListener("pointerout", ev => { if (ev.target.closest?.("#legend [data-act=series]")) highlightSeries(null); });
-document.addEventListener("input", ev => { if (ev.target.id === "lv-count") updateCountCheck(); });
+document.addEventListener("input", ev => { if (ev.target.id === "lv-count") updateCountCheck(); if (ev.target.closest?.("#restart")) updateRestart(); if (ev.target.closest?.("#lv-topoff")) updateTopoff(); });
+document.addEventListener("change", ev => { if (ev.target.closest?.("#restart")) updateRestart(); });
+document.addEventListener("change", ev => { if (ev.target.matches?.("[data-season-pick]")) { state.seasonPick = ev.target.value; render(); } });
 document.addEventListener("change", ev => { if (ev.target.id === "lv-pick") { afterLiveRender(); if (!$("#lv-name").hidden) $("#lv-name").focus(); } });
 document.addEventListener("keydown", ev => {
   if (ev.key !== "Enter") return;
@@ -1356,6 +1817,7 @@ document.addEventListener("keydown", ev => {
   if (id.startsWith("lv-amt-")) $(`[data-act=live-buy][data-pid="${id.slice(7)}"]:not([data-amt])`)?.click();
   else if (id.startsWith("lv-out-")) $(`[data-act=live-out][data-pid="${id.slice(7)}"]`)?.click();
   else if (id === "lv-first" || id === "lv-name") $("[data-act=live-add]")?.click();
+  else if (id.startsWith("lv-tc-") || id.startsWith("lv-tt-")) $("[data-act=live-topoff-go]")?.click();
 });
 document.addEventListener("toggle", ev => {
   const d = ev.target;
@@ -1420,6 +1882,10 @@ let rz; new ResizeObserver(() => { clearTimeout(rz); rz = setTimeout(() => { if 
   }, onErr);
   db.doc("meta/live").onSnapshot(d => {
     state.liveMeta = d.exists ? d.data() : null;
+    render();
+  }, onErr);
+  db.doc("meta/seasons").onSnapshot(d => {
+    state.seasonsMeta = d.exists ? d.data() : null;
     render();
   }, onErr);
   db.collection("sessions").onSnapshot(s => {
